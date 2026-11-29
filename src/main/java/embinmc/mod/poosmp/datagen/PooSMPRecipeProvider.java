@@ -234,15 +234,15 @@ public class PooSMPRecipeProvider extends FabricRecipeProvider {
                         .define('#', PooItems.RED_NETHER_BRICK)
                         .unlockedBy(getHasName(PooItems.RED_NETHER_BRICK), this.has(PooItems.RED_NETHER_BRICK))
                         .save(this.output, "poosmp:red_nether_bricks");
-                this.convertSmithing(this.tag(PooItemTags.RED_POO_CONVERTIBLE_SWORD), PooItems.RED_POO_SWORD, PooItemTags.RED_POO_REPAIR_ITEMS);
-                this.convertSmithing(this.tag(PooItemTags.RED_POO_CONVERTIBLE_PICKAXE), PooItems.RED_POO_PICKAXE, PooItemTags.RED_POO_REPAIR_ITEMS);
-                this.convertSmithing(this.tag(PooItemTags.RED_POO_CONVERTIBLE_AXE), PooItems.RED_POO_AXE, PooItemTags.RED_POO_REPAIR_ITEMS);
-                this.convertSmithing(this.tag(PooItemTags.RED_POO_CONVERTIBLE_SHOVEL), PooItems.RED_POO_SHOVEL, PooItemTags.RED_POO_REPAIR_ITEMS);
-                this.convertSmithing(this.tag(PooItemTags.RED_POO_CONVERTIBLE_HOE), PooItems.RED_POO_HOE, PooItemTags.RED_POO_REPAIR_ITEMS);
-                this.convertSmithing(this.tag(PooItemTags.RED_POO_CONVERTIBLE_HELMET), PooItems.RED_POO_HELMET, PooItemTags.RED_POO_REPAIR_ITEMS);
-                this.convertSmithing(this.tag(PooItemTags.RED_POO_CONVERTIBLE_CHESTPLATE), PooItems.RED_POO_CHESTPLATE, PooItemTags.RED_POO_REPAIR_ITEMS);
-                this.convertSmithing(this.tag(PooItemTags.RED_POO_CONVERTIBLE_LEGGINGS), PooItems.RED_POO_LEGGINGS, PooItemTags.RED_POO_REPAIR_ITEMS);
-                this.convertSmithing(this.tag(PooItemTags.RED_POO_CONVERTIBLE_BOOTS), PooItems.RED_POO_BOOTS, PooItemTags.RED_POO_REPAIR_ITEMS);
+                this.convertSmithing(PooItems.RED_POO_UPGRADE_TEMPLATE, this.tag(PooItemTags.RED_POO_CONVERTIBLE_SWORD), PooItems.RED_POO_SWORD, PooItemTags.RED_POO_REPAIR_ITEMS);
+                this.convertSmithing(PooItems.RED_POO_UPGRADE_TEMPLATE, this.tag(PooItemTags.RED_POO_CONVERTIBLE_PICKAXE), PooItems.RED_POO_PICKAXE, PooItemTags.RED_POO_REPAIR_ITEMS);
+                this.convertSmithing(PooItems.RED_POO_UPGRADE_TEMPLATE, this.tag(PooItemTags.RED_POO_CONVERTIBLE_AXE), PooItems.RED_POO_AXE, PooItemTags.RED_POO_REPAIR_ITEMS);
+                this.convertSmithing(PooItems.RED_POO_UPGRADE_TEMPLATE, this.tag(PooItemTags.RED_POO_CONVERTIBLE_SHOVEL), PooItems.RED_POO_SHOVEL, PooItemTags.RED_POO_REPAIR_ITEMS);
+                this.convertSmithing(PooItems.RED_POO_UPGRADE_TEMPLATE, this.tag(PooItemTags.RED_POO_CONVERTIBLE_HOE), PooItems.RED_POO_HOE, PooItemTags.RED_POO_REPAIR_ITEMS);
+                this.convertSmithing(PooItems.RED_POO_UPGRADE_TEMPLATE, this.tag(PooItemTags.RED_POO_CONVERTIBLE_HELMET), PooItems.RED_POO_HELMET, PooItemTags.RED_POO_REPAIR_ITEMS);
+                this.convertSmithing(PooItems.RED_POO_UPGRADE_TEMPLATE, this.tag(PooItemTags.RED_POO_CONVERTIBLE_CHESTPLATE), PooItems.RED_POO_CHESTPLATE, PooItemTags.RED_POO_REPAIR_ITEMS);
+                this.convertSmithing(PooItems.RED_POO_UPGRADE_TEMPLATE, this.tag(PooItemTags.RED_POO_CONVERTIBLE_LEGGINGS), PooItems.RED_POO_LEGGINGS, PooItemTags.RED_POO_REPAIR_ITEMS);
+                this.convertSmithing(PooItems.RED_POO_UPGRADE_TEMPLATE, this.tag(PooItemTags.RED_POO_CONVERTIBLE_BOOTS), PooItems.RED_POO_BOOTS, PooItemTags.RED_POO_REPAIR_ITEMS);
                 this.smeltingPro(PooItems.RED_POO_INGOT, PooItems.RAW_RED_POO, 120, 15f);
                 this.nineBlockStorageRecipes(
                         RecipeCategory.MISC, PooItems.RED_POO_INGOT,
@@ -319,15 +319,15 @@ public class PooSMPRecipeProvider extends FabricRecipeProvider {
                     .define('3', Items.GOLDEN_APPLE)
                     .unlockedBy(getHasName(Items.GOLD_BLOCK), this.has(Items.GOLD_BLOCK))
                     .save(this.output, "poosmp:enchanted_golden_apple");
-                this.convertSmithing(this.tag(PooItemTags.POOP_STAR_CONVERTIBLE_SWORD),      PooItems.POOP_STAR_SWORD,      PooItemTags.POOP_STAR_REPAIR_ITEMS);
-                this.convertSmithing(this.tag(PooItemTags.POOP_STAR_CONVERTIBLE_PICKAXE),    PooItems.POOP_STAR_PICKAXE,    PooItemTags.POOP_STAR_REPAIR_ITEMS);
-                this.convertSmithing(this.tag(PooItemTags.POOP_STAR_CONVERTIBLE_AXE),        PooItems.POOP_STAR_AXE,        PooItemTags.POOP_STAR_REPAIR_ITEMS);
-                this.convertSmithing(this.tag(PooItemTags.POOP_STAR_CONVERTIBLE_SHOVEL),     PooItems.POOP_STAR_SHOVEL,     PooItemTags.POOP_STAR_REPAIR_ITEMS);
-                this.convertSmithing(this.tag(PooItemTags.POOP_STAR_CONVERTIBLE_HOE),        PooItems.POOP_STAR_HOE,        PooItemTags.POOP_STAR_REPAIR_ITEMS);
-                this.convertSmithing(this.tag(PooItemTags.POOP_STAR_CONVERTIBLE_HELMET),     PooItems.POOP_STAR_HELMET,     PooItemTags.POOP_STAR_REPAIR_ITEMS);
-                this.convertSmithing(this.tag(PooItemTags.POOP_STAR_CONVERTIBLE_CHESTPLATE), PooItems.POOP_STAR_CHESTPLATE, PooItemTags.POOP_STAR_REPAIR_ITEMS);
-                this.convertSmithing(this.tag(PooItemTags.POOP_STAR_CONVERTIBLE_LEGGINGS),   PooItems.POOP_STAR_LEGGINGS,   PooItemTags.POOP_STAR_REPAIR_ITEMS);
-                this.convertSmithing(this.tag(PooItemTags.POOP_STAR_CONVERTIBLE_BOOTS),      PooItems.POOP_STAR_BOOTS,      PooItemTags.POOP_STAR_REPAIR_ITEMS);
+                this.convertSmithing(PooItems.POOP_STAR_UPGRADE_TEMPLATE, this.tag(PooItemTags.POOP_STAR_CONVERTIBLE_SWORD),      PooItems.POOP_STAR_SWORD,      PooItemTags.POOP_STAR_REPAIR_ITEMS);
+                this.convertSmithing(PooItems.POOP_STAR_UPGRADE_TEMPLATE, this.tag(PooItemTags.POOP_STAR_CONVERTIBLE_PICKAXE),    PooItems.POOP_STAR_PICKAXE,    PooItemTags.POOP_STAR_REPAIR_ITEMS);
+                this.convertSmithing(PooItems.POOP_STAR_UPGRADE_TEMPLATE, this.tag(PooItemTags.POOP_STAR_CONVERTIBLE_AXE),        PooItems.POOP_STAR_AXE,        PooItemTags.POOP_STAR_REPAIR_ITEMS);
+                this.convertSmithing(PooItems.POOP_STAR_UPGRADE_TEMPLATE, this.tag(PooItemTags.POOP_STAR_CONVERTIBLE_SHOVEL),     PooItems.POOP_STAR_SHOVEL,     PooItemTags.POOP_STAR_REPAIR_ITEMS);
+                this.convertSmithing(PooItems.POOP_STAR_UPGRADE_TEMPLATE, this.tag(PooItemTags.POOP_STAR_CONVERTIBLE_HOE),        PooItems.POOP_STAR_HOE,        PooItemTags.POOP_STAR_REPAIR_ITEMS);
+                this.convertSmithing(PooItems.POOP_STAR_UPGRADE_TEMPLATE, this.tag(PooItemTags.POOP_STAR_CONVERTIBLE_HELMET),     PooItems.POOP_STAR_HELMET,     PooItemTags.POOP_STAR_REPAIR_ITEMS);
+                this.convertSmithing(PooItems.POOP_STAR_UPGRADE_TEMPLATE, this.tag(PooItemTags.POOP_STAR_CONVERTIBLE_CHESTPLATE), PooItems.POOP_STAR_CHESTPLATE, PooItemTags.POOP_STAR_REPAIR_ITEMS);
+                this.convertSmithing(PooItems.POOP_STAR_UPGRADE_TEMPLATE, this.tag(PooItemTags.POOP_STAR_CONVERTIBLE_LEGGINGS),   PooItems.POOP_STAR_LEGGINGS,   PooItemTags.POOP_STAR_REPAIR_ITEMS);
+                this.convertSmithing(PooItems.POOP_STAR_UPGRADE_TEMPLATE, this.tag(PooItemTags.POOP_STAR_CONVERTIBLE_BOOTS),      PooItems.POOP_STAR_BOOTS,      PooItemTags.POOP_STAR_REPAIR_ITEMS);
                 this.shapedSpecial(RecipeCategory.MISC, PooItems.POOP_STAR_CORE)
                     .pattern("4#4")
                     .pattern("#3#")
@@ -450,9 +450,9 @@ public class PooSMPRecipeProvider extends FabricRecipeProvider {
                         .save(this.output);
             }
 
-            public void convertSmithing(Ingredient input, Item output, TagKey<Item> material) {
+            public void convertSmithing(Item upgrade, Ingredient input, Item output, TagKey<Item> material) {
                 SmithingTransformRecipeBuilder.smithing(
-                        Ingredient.of(PooItems.RED_POO_UPGRADE_TEMPLATE),
+                        Ingredient.of(upgrade),
                         input,
                         this.tag(material),
                         RecipeCategory.TOOLS,
