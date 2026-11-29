@@ -65,6 +65,7 @@ public class TradeConstructors {
             factories.add(trade(PooItems.DISC_HURT_SM64_SOUNDFONT, 1, PooItems.HUNDRED_DOLLAR_BILL, 5));
         });
         TradeOfferHelper.registerVillagerOffers(PooSMPVillagers.BANKER_KEY, 5, factories -> {
+            factories.add(enchantedBook(BANKER_HIGH, PooItems.HUNDRED_DOLLAR_BILL, 4));
             factories.add(trade(Items.ELYTRA, 1, PooItems.HUNDRED_DOLLAR_BILL, 48));
             factories.add(trade(PooItems.RAW_RED_POO, 1, PooItems.HUNDRED_DOLLAR_BILL, 40));
             factories.add(trade(PooItems.RED_POO_UPGRADE_TEMPLATE, 1, PooItems.HUNDRED_DOLLAR_BILL, 12));
