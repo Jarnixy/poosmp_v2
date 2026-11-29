@@ -1,0 +1,42 @@
+{
+  "parent": "poosmp:poosmp/red_poo_armor",
+  "criteria": {
+    "poop_star_armor": {
+      "conditions": {
+        "items": [
+          {
+            "items": "poosmp:poop_star_helmet"
+          },
+          {
+            "items": "poosmp:poop_star_chestplate"
+          },
+          {
+            "items": "poosmp:poop_star_leggings"
+          },
+          {
+            "items": "poosmp:poop_star_boots"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": "Obtain a full set of Poop Star armor",
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "poosmp:poop_star_chestplate"
+    },
+    "title": "I Poop You 3000"
+  },
+  "requirements": [
+    [
+      "poop_star_armor"
+    ]
+  ],
+  "rewards": {
+    "experience": 200
+  },
+  "sends_telemetry_event": false
+}
