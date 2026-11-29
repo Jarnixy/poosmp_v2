@@ -319,6 +319,34 @@ public class PooSMPRecipeProvider extends FabricRecipeProvider {
                     .define('3', Items.GOLDEN_APPLE)
                     .unlockedBy(getHasName(Items.GOLD_BLOCK), this.has(Items.GOLD_BLOCK))
                     .save(this.output, "poosmp:enchanted_golden_apple");
+                this.convertSmithing(this.tag(PooItemTags.POOP_STAR_CONVERTIBLE_SWORD),      PooItems.POOP_STAR_SWORD,      PooItemTags.POOP_STAR_REPAIR_ITEMS);
+                this.convertSmithing(this.tag(PooItemTags.POOP_STAR_CONVERTIBLE_PICKAXE),    PooItems.POOP_STAR_PICKAXE,    PooItemTags.POOP_STAR_REPAIR_ITEMS);
+                this.convertSmithing(this.tag(PooItemTags.POOP_STAR_CONVERTIBLE_AXE),        PooItems.POOP_STAR_AXE,        PooItemTags.POOP_STAR_REPAIR_ITEMS);
+                this.convertSmithing(this.tag(PooItemTags.POOP_STAR_CONVERTIBLE_SHOVEL),     PooItems.POOP_STAR_SHOVEL,     PooItemTags.POOP_STAR_REPAIR_ITEMS);
+                this.convertSmithing(this.tag(PooItemTags.POOP_STAR_CONVERTIBLE_HOE),        PooItems.POOP_STAR_HOE,        PooItemTags.POOP_STAR_REPAIR_ITEMS);
+                this.convertSmithing(this.tag(PooItemTags.POOP_STAR_CONVERTIBLE_HELMET),     PooItems.POOP_STAR_HELMET,     PooItemTags.POOP_STAR_REPAIR_ITEMS);
+                this.convertSmithing(this.tag(PooItemTags.POOP_STAR_CONVERTIBLE_CHESTPLATE), PooItems.POOP_STAR_CHESTPLATE, PooItemTags.POOP_STAR_REPAIR_ITEMS);
+                this.convertSmithing(this.tag(PooItemTags.POOP_STAR_CONVERTIBLE_LEGGINGS),   PooItems.POOP_STAR_LEGGINGS,   PooItemTags.POOP_STAR_REPAIR_ITEMS);
+                this.convertSmithing(this.tag(PooItemTags.POOP_STAR_CONVERTIBLE_BOOTS),      PooItems.POOP_STAR_BOOTS,      PooItemTags.POOP_STAR_REPAIR_ITEMS);
+                this.shapedSpecial(RecipeCategory.MISC, PooItems.POOP_STAR_CORE)
+                    .pattern("4#4")
+                    .pattern("#3#")
+                    .pattern("4#4")
+                    .define('3', PooItems.RAW_RED_POO)
+                    .define('#', Items.POPPED_CHORUS_FRUIT)
+                    .define('4', Items.NETHER_STAR)
+                    .unlockedBy(getHasName(Items.NETHER_STAR), this.has(Items.NETHER_STAR))
+                    .save(this.output);
+                this.shapedSpecial(RecipeCategory.MISC, PooItems.POOP_STAR)
+                    .pattern("424")
+                    .pattern("#3#")
+                    .pattern("424")
+                    .define('3', PooItems.POOP_STAR_CORE)
+                    .define('4', Items.NETHER_STAR)
+                    .define('#', Items.SHULKER_SHELL)
+                    .define('2', Items.ENDER_EYE)
+                    .unlockedBy(getHasName(PooItems.POOP_STAR_CORE), this.has(PooItems.POOP_STAR_CORE))
+                    .save(this.output);
             }
 
             // hardcoded, don't care

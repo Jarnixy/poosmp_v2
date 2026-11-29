@@ -39,31 +39,40 @@ public class PooSMPItemTagProvider extends FabricTagProvider.ItemTagProvider {
         ;
 
         this.builder(ItemTags.SWORDS).setReplace(false)
-                .add(PooItemKeys.RED_POO_SWORD)
+            .add(PooItemKeys.RED_POO_SWORD)
+            .add(PooItemKeys.POOP_STAR_SWORD)
         ;
         this.builder(ItemTags.PICKAXES).setReplace(false)
-                .add(PooItemKeys.RED_POO_PICKAXE)
+            .add(PooItemKeys.RED_POO_PICKAXE)
+            .add(PooItemKeys.POOP_STAR_PICKAXE)
         ;
         this.builder(ItemTags.AXES).setReplace(false)
-                .add(PooItemKeys.RED_POO_AXE)
+            .add(PooItemKeys.RED_POO_AXE)
+            .add(PooItemKeys.POOP_STAR_AXE)
         ;
         this.builder(ItemTags.SHOVELS).setReplace(false)
-                .add(PooItemKeys.RED_POO_SHOVEL)
+            .add(PooItemKeys.RED_POO_SHOVEL)
+            .add(PooItemKeys.POOP_STAR_SHOVEL)
         ;
         this.builder(ItemTags.HOES).setReplace(false)
-                .add(PooItemKeys.RED_POO_HOE)
+            .add(PooItemKeys.RED_POO_HOE)
+            .add(PooItemKeys.POOP_STAR_HOE)
         ;
         this.builder(ItemTags.HEAD_ARMOR).setReplace(false)
-                .add(PooItemKeys.RED_POO_HELMET)
+            .add(PooItemKeys.RED_POO_HELMET)
+            .add(PooItemKeys.POOP_STAR_HELMET)
         ;
         this.builder(ItemTags.CHEST_ARMOR).setReplace(false)
-                .add(PooItemKeys.RED_POO_CHESTPLATE)
+            .add(PooItemKeys.RED_POO_CHESTPLATE)
+            .add(PooItemKeys.POOP_STAR_CHESTPLATE)
         ;
         this.builder(ItemTags.LEG_ARMOR).setReplace(false)
-                .add(PooItemKeys.RED_POO_LEGGINGS)
+            .add(PooItemKeys.RED_POO_LEGGINGS)
+            .add(PooItemKeys.POOP_STAR_LEGGINGS)
         ;
         this.builder(ItemTags.FOOT_ARMOR).setReplace(false)
-                .add(PooItemKeys.RED_POO_BOOTS)
+            .add(PooItemKeys.RED_POO_BOOTS)
+            .add(PooItemKeys.POOP_STAR_BOOTS)
         ;
 
         this.builder(PooItemTags.RED_POO_ARMOR_SET)
@@ -121,6 +130,7 @@ public class PooSMPItemTagProvider extends FabricTagProvider.ItemTagProvider {
                 .add(Items.NETHERITE_SHOVEL)
                 .add(Items.NETHERITE_HOE)
                 .addTag(PooItemTags.RED_POO_SET)
+            .addTag(PooItemTags.POOP_STAR_SET)
         ;
 
         this.builder(PooItemTags.BANK_NOTES)
@@ -190,5 +200,69 @@ public class PooSMPItemTagProvider extends FabricTagProvider.ItemTagProvider {
                 .add(Items.  DIAMOND_BOOTS)
                 .add(Items.NETHERITE_BOOTS);
         this.builder(PooItemTags.RED_POO_REPAIR_ITEMS).add(PooItemKeys.RED_POO_INGOT);
+
+        this.builder(PooItemTags.POOP_STAR_ARMOR_SET)
+            .add(PooItemKeys.POOP_STAR_HELMET)
+            .add(PooItemKeys.POOP_STAR_CHESTPLATE)
+            .add(PooItemKeys.POOP_STAR_LEGGINGS)
+            .add(PooItemKeys.POOP_STAR_BOOTS)
+        ;
+        this.builder(PooItemTags.POOP_STAR_TOOL_SET)
+            .add(PooItemKeys.POOP_STAR_SWORD)
+            .add(PooItemKeys.POOP_STAR_PICKAXE)
+            .add(PooItemKeys.POOP_STAR_AXE)
+            .add(PooItemKeys.POOP_STAR_SHOVEL)
+            .add(PooItemKeys.POOP_STAR_HOE)
+        ;
+        this.builder(PooItemTags.POOP_STAR_SET)
+            .addTag(PooItemTags.POOP_STAR_TOOL_SET)
+            .addTag(PooItemTags.POOP_STAR_ARMOR_SET)
+        ;
+        this.valueLookupBuilder(PooItemTags.POOP_STAR_CONVERTIBLE_SWORD)
+            .add(Items.DIAMOND_SWORD)
+            .add(Items.NETHERITE_SWORD)
+            .add(PooItems.RED_POO_SWORD)
+        ;
+        this.valueLookupBuilder(PooItemTags.POOP_STAR_CONVERTIBLE_PICKAXE)
+            .add(Items.DIAMOND_PICKAXE)
+            .add(Items.NETHERITE_PICKAXE)
+            .add(PooItems.RED_POO_PICKAXE)
+        ;
+        this.valueLookupBuilder(PooItemTags.POOP_STAR_CONVERTIBLE_AXE)
+            .add(Items.DIAMOND_AXE)
+            .add(Items.NETHERITE_AXE)
+            .add(PooItems.RED_POO_AXE)
+        ;
+        this.valueLookupBuilder(PooItemTags.POOP_STAR_CONVERTIBLE_SHOVEL)
+            .add(Items.DIAMOND_SHOVEL)
+            .add(Items.NETHERITE_SHOVEL)
+            .add(PooItems.RED_POO_SHOVEL)
+        ;
+        this.valueLookupBuilder(PooItemTags.POOP_STAR_CONVERTIBLE_HOE)
+            .add(Items.DIAMOND_HOE)
+            .add(Items.NETHERITE_HOE)
+            .add(PooItems.RED_POO_HOE)
+        ;
+        this.valueLookupBuilder(PooItemTags.POOP_STAR_CONVERTIBLE_HELMET)
+            .add(Items.DIAMOND_HELMET)
+            .add(Items.NETHERITE_HELMET)
+            .add(PooItems.RED_POO_HELMET)
+        ;
+        this.valueLookupBuilder(PooItemTags.POOP_STAR_CONVERTIBLE_CHESTPLATE)
+            .add(Items.DIAMOND_CHESTPLATE)
+            .add(Items.NETHERITE_CHESTPLATE)
+            .add(PooItems.RED_POO_CHESTPLATE)
+        ;
+        this.valueLookupBuilder(PooItemTags.POOP_STAR_CONVERTIBLE_LEGGINGS)
+            .add(Items.DIAMOND_LEGGINGS)
+            .add(Items.NETHERITE_LEGGINGS)
+            .add(PooItems.RED_POO_LEGGINGS)
+        ;
+        this.valueLookupBuilder(PooItemTags.POOP_STAR_CONVERTIBLE_BOOTS)
+            .add(Items.DIAMOND_BOOTS)
+            .add(Items.NETHERITE_BOOTS)
+            .add(PooItems.RED_POO_BOOTS)
+        ;
+        this.builder(PooItemTags.POOP_STAR_REPAIR_ITEMS).add(PooItemKeys.POOP_STAR);
     }
 }

@@ -45,6 +45,8 @@ public class PooItemGroups {
                     output.accept(PooItems.RAW_RED_POO);
                     output.accept(PooItems.RED_POO_INGOT);
                     output.accept(PooItems.NULL_SHARD);
+                    output.accept(PooItems.POOP_STAR);
+                    output.accept(PooItems.POOP_STAR_CORE);
 
                     // utility items
                     output.accept(PooItems.WEDDING_RING);
@@ -83,6 +85,15 @@ public class PooItemGroups {
                     output.accept(PooItems.RED_POO_AXE);
                     output.accept(PooItems.RED_POO_SHOVEL);
                     output.accept(PooItems.RED_POO_HOE);
+                    output.accept(PooItems.POOP_STAR_HELMET);
+                    output.accept(PooItems.POOP_STAR_CHESTPLATE);
+                    output.accept(PooItems.POOP_STAR_LEGGINGS);
+                    output.accept(PooItems.POOP_STAR_BOOTS);
+                    output.accept(PooItems.POOP_STAR_SWORD);
+                    output.accept(PooItems.POOP_STAR_PICKAXE);
+                    output.accept(PooItems.POOP_STAR_AXE);
+                    output.accept(PooItems.POOP_STAR_SHOVEL);
+                    output.accept(PooItems.POOP_STAR_HOE);
 
                     // sticks
                     output.accept(PooItems.POOP_STICK);
@@ -97,6 +108,7 @@ public class PooItemGroups {
                     output.accept(PooItems.FILL_ARMOR_TRIM_TEMPLATE);
                     output.accept(PooItems.RED_POO_UPGRADE_TEMPLATE);
                     output.accept(PooItems.ITEM_FORCING_BACKPACK_UPGRADE);
+                    output.accept(PooItems.POOP_STAR_UPGRADE_TEMPLATE);
 
                     // discs
                     PooUtil.forEachEntryInTag(provider, Registries.ITEM, PooItemTags.POOSMP_DISCS, holder -> output.accept(new ItemStack(holder)));

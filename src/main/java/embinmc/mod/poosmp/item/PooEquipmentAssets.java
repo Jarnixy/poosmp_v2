@@ -7,6 +7,7 @@ import net.minecraft.world.item.equipment.EquipmentAssets;
 
 public interface PooEquipmentAssets {
     ResourceKey<EquipmentAsset> RED_POO = create("red_poo");
+    ResourceKey<EquipmentAsset> POOP_STAR = create("poop_star");
 
     private static ResourceKey<EquipmentAsset> create(String id) {
         return ResourceKey.create(EquipmentAssets.ROOT_ID, PooSMPMod.id(id));

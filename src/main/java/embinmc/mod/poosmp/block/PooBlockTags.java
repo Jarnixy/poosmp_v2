@@ -7,6 +7,7 @@ import net.minecraft.world.level.block.Block;
 
 public interface PooBlockTags {
     TagKey<Block> INCORRECT_FOR_RED_POO_TOOLS = create("incorrect_for_red_poo_tools");
+    TagKey<Block> INCORRECT_FOR_POOP_STAR_TOOLS = create("incorrect_for_poop_star_tools");
 
     private static TagKey<Block> create(String id) {
         return TagKey.create(Registries.BLOCK, PooSMPMod.id(id));

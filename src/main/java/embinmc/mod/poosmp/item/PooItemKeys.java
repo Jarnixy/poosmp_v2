@@ -111,4 +111,16 @@ public interface PooItemKeys {
     ResourceKey<Item> CHEQUE =                       create("cheque");
     ResourceKey<Item> DISC_SKIBIDI_PENGUINMOD_SONG = create("music_disc/the_skibidi_penguinmod_song");
     ResourceKey<Item> DISC_HURT_SM64_SOUNDFONT =     create("music_disc/hurt_sm64_soundfont");
+    ResourceKey<Item> POOP_STAR_SWORD =              create("poop_star_sword");
+    ResourceKey<Item> POOP_STAR_SHOVEL =             create("poop_star_shovel");
+    ResourceKey<Item> POOP_STAR_PICKAXE =            create("poop_star_pickaxe");
+    ResourceKey<Item> POOP_STAR_AXE =                create("poop_star_axe");
+    ResourceKey<Item> POOP_STAR_HOE =                create("poop_star_hoe");
+    ResourceKey<Item> POOP_STAR_HELMET =             create("poop_star_helmet");
+    ResourceKey<Item> POOP_STAR_CHESTPLATE =         create("poop_star_chestplate");
+    ResourceKey<Item> POOP_STAR_LEGGINGS =           create("poop_star_leggings");
+    ResourceKey<Item> POOP_STAR_BOOTS =              create("poop_star_boots");
+    ResourceKey<Item> POOP_STAR =                    create("poop_star");
+    ResourceKey<Item> POOP_STAR_CORE =               create("poop_star_core");
+    ResourceKey<Item> POOP_STAR_UPGRADE_TEMPLATE =   create("poop_star_upgrade_smithing_template");
 }

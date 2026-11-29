@@ -210,6 +210,18 @@ public interface PooItems {
     Item CHEQUE = register(PooItemKeys.CHEQUE);
     Item DISC_SKIBIDI_PENGUINMOD_SONG = requestedDisc(PooItemKeys.DISC_SKIBIDI_PENGUINMOD_SONG, PooSongs.SKIBIDI_PENGUINMOD_SONG, "Embin", false);
     Item DISC_HURT_SM64_SOUNDFONT = requestedDisc(PooItemKeys.DISC_HURT_SM64_SOUNDFONT, PooSongs.HURT_SM64_SOUNDFONT, "Embin", false);
+    Item POOP_STAR_SWORD = sword(PooItemKeys.POOP_STAR_SWORD, PooToolMaterials.POOP_STAR, Rarity.RARE);
+    Item POOP_STAR_SHOVEL = shovel(PooItemKeys.POOP_STAR_SHOVEL, PooToolMaterials.POOP_STAR, Rarity.RARE);
+    Item POOP_STAR_PICKAXE = pickaxe(PooItemKeys.POOP_STAR_PICKAXE, PooToolMaterials.POOP_STAR, Rarity.RARE);
+    Item POOP_STAR_AXE = axe(PooItemKeys.POOP_STAR_AXE, PooToolMaterials.POOP_STAR, Rarity.RARE, 6f, -3f);
+    Item POOP_STAR_HOE = hoe(PooItemKeys.POOP_STAR_HOE, PooToolMaterials.POOP_STAR, Rarity.RARE);
+    Item POOP_STAR_HELMET = helmet(PooItemKeys.POOP_STAR_HELMET, PooArmorMaterials.POOP_STAR, Rarity.RARE);
+    Item POOP_STAR_CHESTPLATE = chestplate(PooItemKeys.POOP_STAR_CHESTPLATE, PooArmorMaterials.POOP_STAR, Rarity.RARE);
+    Item POOP_STAR_LEGGINGS = leggings(PooItemKeys.POOP_STAR_LEGGINGS, PooArmorMaterials.POOP_STAR, Rarity.RARE);
+    Item POOP_STAR_BOOTS = boots(PooItemKeys.POOP_STAR_BOOTS, PooArmorMaterials.POOP_STAR, Rarity.RARE);
+    Item POOP_STAR = register(PooItemKeys.POOP_STAR, quickRarity(Rarity.RARE));
+    Item POOP_STAR_CORE = register(PooItemKeys.POOP_STAR_CORE, quickRarity(Rarity.RARE));
+    Item POOP_STAR_UPGRADE_TEMPLATE = register(PooItemKeys.POOP_STAR_UPGRADE_TEMPLATE, quickRarity(Rarity.RARE));
 
     private static Item warpStick(ResourceKey<Item> key, ResourceKey<Level> dimension) {
         MobEffectInstance effect = new MobEffectInstance(DimensionWarperComponent.DEFAULT_EFFECT);

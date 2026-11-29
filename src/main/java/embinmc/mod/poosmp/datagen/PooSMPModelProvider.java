@@ -140,6 +140,9 @@ public class PooSMPModelProvider extends FabricModelProvider {
         gen.generateFlatItem(PooItems.CHEQUE, ModelTemplates.FLAT_ITEM);
         gen.generateFlatItem(PooItems.DISC_SKIBIDI_PENGUINMOD_SONG, ModelTemplates.FLAT_ITEM);
         gen.generateFlatItem(PooItems.DISC_HURT_SM64_SOUNDFONT, ModelTemplates.FLAT_ITEM);
+        gen.generateFlatItem(PooItems.POOP_STAR, ModelTemplates.FLAT_ITEM);
+        gen.generateFlatItem(PooItems.POOP_STAR_CORE, ModelTemplates.FLAT_ITEM);
+        gen.generateFlatItem(PooItems.POOP_STAR_UPGRADE_TEMPLATE, ModelTemplates.FLAT_ITEM);
     }
 
     private void generateTrimmedTools(@NonNull ItemModelGenerators gen) {
@@ -194,6 +197,16 @@ public class PooSMPModelProvider extends FabricModelProvider {
         gen.generateTrimmableItem( PooItems.RED_POO_CHESTPLATE, PooEquipmentAssets.RED_POO, ItemModelGenerators.TRIM_PREFIX_CHESTPLATE, false);
         gen.generateTrimmableItem( PooItems.RED_POO_LEGGINGS  , PooEquipmentAssets.RED_POO, ItemModelGenerators.TRIM_PREFIX_LEGGINGS  , false);
         gen.generateTrimmableItem( PooItems.RED_POO_BOOTS     , PooEquipmentAssets.RED_POO, ItemModelGenerators.TRIM_PREFIX_BOOTS     , false);
+
+        this.generateTrimmableTool(PooItems.POOP_STAR_SWORD     , PooEquipmentAssets.POOP_STAR, TRIM_PREFIX_SWORD  , false);
+        this.generateTrimmableTool(PooItems.POOP_STAR_PICKAXE   , PooEquipmentAssets.POOP_STAR, TRIM_PREFIX_PICKAXE, false);
+        this.generateTrimmableTool(PooItems.POOP_STAR_AXE       , PooEquipmentAssets.POOP_STAR, TRIM_PREFIX_AXE    , false);
+        this.generateTrimmableTool(PooItems.POOP_STAR_SHOVEL    , PooEquipmentAssets.POOP_STAR, TRIM_PREFIX_SHOVEL , false);
+        this.generateTrimmableTool(PooItems.POOP_STAR_HOE       , PooEquipmentAssets.POOP_STAR, TRIM_PREFIX_HOE    , false);
+        gen.generateTrimmableItem( PooItems.POOP_STAR_HELMET    , PooEquipmentAssets.POOP_STAR, ItemModelGenerators.TRIM_PREFIX_HELMET    , false);
+        gen.generateTrimmableItem( PooItems.POOP_STAR_CHESTPLATE, PooEquipmentAssets.POOP_STAR, ItemModelGenerators.TRIM_PREFIX_CHESTPLATE, false);
+        gen.generateTrimmableItem( PooItems.POOP_STAR_LEGGINGS  , PooEquipmentAssets.POOP_STAR, ItemModelGenerators.TRIM_PREFIX_LEGGINGS  , false);
+        gen.generateTrimmableItem( PooItems.POOP_STAR_BOOTS     , PooEquipmentAssets.POOP_STAR, ItemModelGenerators.TRIM_PREFIX_BOOTS     , false);
     }
 
     private void createCustomFence(Block fence, Block fenceOf) {

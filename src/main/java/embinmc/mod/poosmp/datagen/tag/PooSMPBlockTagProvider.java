@@ -72,5 +72,6 @@ public class PooSMPBlockTagProvider extends FabricTagProvider.BlockTagProvider {
                 .add(PooBlocks.DIM_MOSS_BLOCK)
         ;
         this.builder(PooBlockTags.INCORRECT_FOR_RED_POO_TOOLS);
+        this.builder(PooBlockTags.INCORRECT_FOR_POOP_STAR_TOOLS);
     }
 }

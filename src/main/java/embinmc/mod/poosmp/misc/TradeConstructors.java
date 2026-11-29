@@ -69,6 +69,7 @@ public class TradeConstructors {
             factories.add(trade(Items.ELYTRA, 1, PooItems.HUNDRED_DOLLAR_BILL, 48));
             factories.add(trade(PooItems.RAW_RED_POO, 1, PooItems.HUNDRED_DOLLAR_BILL, 40));
             factories.add(trade(PooItems.RED_POO_UPGRADE_TEMPLATE, 1, PooItems.HUNDRED_DOLLAR_BILL, 12));
+            factories.add(trade(PooItems.POOP_STAR_UPGRADE_TEMPLATE, 1, PooItems.HUNDRED_DOLLAR_BILL, 18));
         });
         TradeOfferHelper.registerVillagerOffers(VillagerProfession.FARMER, 5, factories -> {
             factories.add(trade(Items.SHULKER_SHELL, 2, PooItems.HUNDRED_DOLLAR_BILL, 1));
