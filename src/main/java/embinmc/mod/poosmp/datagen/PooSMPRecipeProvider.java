@@ -3,7 +3,6 @@ package embinmc.mod.poosmp.datagen;
 import com.tiviacz.travelersbackpack.init.ModTags;
 import embinmc.mod.poosmp.PooSMPMod;
 import embinmc.mod.poosmp.block.PooBlocks;
-import embinmc.mod.poosmp.item.PooItemKeys;
 import embinmc.mod.poosmp.item.PooItemTags;
 import embinmc.mod.poosmp.item.PooItems;
 import embinmc.mod.poosmp.item.component.ComponentApplicationRecipe;
@@ -312,10 +311,11 @@ public class PooSMPRecipeProvider extends FabricRecipeProvider {
                 // hurt sm64 not having a recipe is intentional
                 this.discStonecutting(PooItems.DISC_SKIBIDI_PENGUINMOD_SONG);
                 this.shapedSpecial(RecipeCategory.FOOD, Items.ENCHANTED_GOLDEN_APPLE)
-                    .pattern("###")
+                    .pattern("4#4")
                     .pattern("#3#")
-                    .pattern("###")
+                    .pattern("4#4")
                     .define('#', Items.GOLD_BLOCK)
+                    .define('4', Items.DIAMOND_BLOCK)
                     .define('3', Items.GOLDEN_APPLE)
                     .unlockedBy(getHasName(Items.GOLD_BLOCK), this.has(Items.GOLD_BLOCK))
                     .save(this.output, "poosmp:enchanted_golden_apple");
