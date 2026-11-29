@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smithing_transform",
+  "addition": "#poosmp:poop_star_repair_items",
+  "base": "#poosmp:poop_star_convertibles/pickaxe",
+  "result": {
+    "id": "poosmp:poop_star_pickaxe"
+  },
+  "template": "poosmp:red_poo_upgrade_smithing_template"
+}

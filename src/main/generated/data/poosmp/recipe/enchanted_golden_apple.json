@@ -3,12 +3,13 @@
   "category": "misc",
   "key": {
     "#": "minecraft:gold_block",
-    "3": "minecraft:golden_apple"
+    "3": "minecraft:golden_apple",
+    "4": "minecraft:diamond_block"
   },
   "pattern": [
-    "###",
+    "4#4",
     "#3#",
-    "###"
+    "4#4"
   ],
   "result": {
     "count": 1,
