@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "poosmp:red_poo_ingot",
+    "minecraft:echo_shard"
+  ],
+  "result": {
+    "count": 1,
+    "id": "poosmp:dark_matter_poo_ingot"
+  }
+}

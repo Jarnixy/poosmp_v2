@@ -1,0 +1,26 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "justhammers"
+      ]
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "a": "poosmp:red_poo_ingot",
+    "b": "minecraft:stick",
+    "c": "minecraft:stick"
+  },
+  "pattern": [
+    "aca",
+    " ba",
+    " b "
+  ],
+  "result": {
+    "count": 1,
+    "id": "poosmp:red_poo_hammer"
+  }
+}

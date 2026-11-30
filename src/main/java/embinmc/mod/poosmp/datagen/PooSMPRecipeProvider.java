@@ -4,7 +4,10 @@ import com.tiviacz.travelersbackpack.init.ModTags;
 import embinmc.mod.poosmp.PooSMPMod;
 import embinmc.mod.poosmp.block.PooBlocks;
 import embinmc.mod.poosmp.item.PooItemTags;
+import embinmc.mod.poosmp.item.PooHammers;
 import embinmc.mod.poosmp.item.PooItems;
+import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditions;
+import pro.mikey.justhammers.HammerItems;
 import embinmc.mod.poosmp.item.component.ComponentApplicationRecipe;
 import embinmc.mod.poosmp.item.component.PooComponents;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
@@ -244,6 +247,7 @@ public class PooSMPRecipeProvider extends FabricRecipeProvider {
                 this.convertSmithing(PooItems.RED_POO_UPGRADE_TEMPLATE, this.tag(PooItemTags.RED_POO_CONVERTIBLE_LEGGINGS), PooItems.RED_POO_LEGGINGS, PooItemTags.RED_POO_REPAIR_ITEMS);
                 this.convertSmithing(PooItems.RED_POO_UPGRADE_TEMPLATE, this.tag(PooItemTags.RED_POO_CONVERTIBLE_BOOTS), PooItems.RED_POO_BOOTS, PooItemTags.RED_POO_REPAIR_ITEMS);
                 this.smeltingPro(PooItems.RED_POO_INGOT, PooItems.RAW_RED_POO, 120, 15f);
+                this.pooxtras();
                 this.nineBlockStorageRecipes(
                         RecipeCategory.MISC, PooItems.RED_POO_INGOT,
                         RecipeCategory.BUILDING_BLOCKS, PooItems.RED_POO_BLOCK,
@@ -347,6 +351,52 @@ public class PooSMPRecipeProvider extends FabricRecipeProvider {
                     .define('2', Items.ENDER_EYE)
                     .unlockedBy(getHasName(PooItems.POOP_STAR_CORE), this.has(PooItems.POOP_STAR_CORE))
                     .save(this.output);
+            }
+
+            public void pooxtras() {
+                this.nineBlockStorageRecipes(
+                        RecipeCategory.MISC, PooItems.DARK_MATTER_POO_INGOT,
+                        RecipeCategory.BUILDING_BLOCKS, PooItems.DARK_MATTER_POO_BLOCK,
+                        "poosmp:dark_matter_poo_block", null,
+                        "poosmp:dark_matter_poo_ingot_from_block", null
+                );
+                this.shapeless(RecipeCategory.MISC, PooItems.DARK_MATTER_POO_INGOT)
+                        .requires(PooItems.RED_POO_INGOT)
+                        .requires(Items.ECHO_SHARD)
+                        .unlockedBy(getHasName(Items.ECHO_SHARD), this.has(Items.ECHO_SHARD))
+                        .save(this.output);
+                this.shapeless(RecipeCategory.COMBAT, PooItems.FLAMING_POO_BALL)
+                        .requires(PooItems.RED_POO_INGOT)
+                        .requires(Items.FLINT_AND_STEEL)
+                        .unlockedBy(getHasName(PooItems.RED_POO_INGOT), this.has(PooItems.RED_POO_INGOT))
+                        .save(this.output);
+
+                RecipeOutput hammers = PooSMPRecipeProvider.this.withConditions(this.output, ResourceConditions.allModsLoaded("justhammers"));
+                this.hammer(hammers, PooHammers.RED_POO_HAMMER, PooItems.RED_POO_INGOT, Items.STICK);
+                this.hammer(hammers, PooHammers.RED_POO_IMPACT_HAMMER, PooItems.RED_POO_INGOT, HammerItems.IMPACT_CORE.get());
+                this.hammer(hammers, PooHammers.RED_POO_REINFORCED_HAMMER, PooItems.RED_POO_INGOT, HammerItems.REINFORCED_CORE.get());
+                this.hammer(hammers, PooHammers.RED_POO_REINFORCED_IMPACT_HAMMER, PooItems.RED_POO_BLOCK, HammerItems.REINFORCED_IMPACT_CORE.get());
+                this.hammer(hammers, PooHammers.RED_POO_DESTRUCTOR_HAMMER, PooItems.RED_POO_BLOCK, HammerItems.DESTRUCTOR_CORE.get());
+                this.shapedSpecial(RecipeCategory.TOOLS, PooHammers.DARK_MATTER_POO_HAMMER)
+                        .pattern("###")
+                        .pattern("#3#")
+                        .pattern("###")
+                        .define('#', PooItems.DARK_MATTER_POO_BLOCK)
+                        .define('3', PooHammers.RED_POO_DESTRUCTOR_HAMMER)
+                        .unlockedBy(getHasName(PooHammers.RED_POO_DESTRUCTOR_HAMMER), this.has(PooHammers.RED_POO_DESTRUCTOR_HAMMER))
+                        .save(hammers);
+            }
+
+            public void hammer(RecipeOutput output, Item hammer, ItemLike head, ItemLike core) {
+                this.shapedSpecial(RecipeCategory.TOOLS, hammer)
+                        .pattern("aca")
+                        .pattern(" ba")
+                        .pattern(" b ")
+                        .define('a', head)
+                        .define('b', Items.STICK)
+                        .define('c', core)
+                        .unlockedBy(getHasName(head), this.has(head))
+                        .save(output);
             }
 
             // hardcoded, don't care

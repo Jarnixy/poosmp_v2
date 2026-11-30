@@ -1,0 +1,20 @@
+{
+  "type": "poosmp:attributes",
+  "attributes": [
+    {
+      "type": "minecraft:armor",
+      "amount": 1.0,
+      "id": "poosmp:upgrade/protection",
+      "operation": "add_value"
+    }
+  ],
+  "icon": "minecraft:iron_chestplate",
+  "max_purchases": 10,
+  "name": {
+    "translate": "upgrade.poosmp.protection"
+  },
+  "price": {
+    "addMultiplierPerAmountPurchased": 0.2,
+    "base": 2000.0
+  }
+}

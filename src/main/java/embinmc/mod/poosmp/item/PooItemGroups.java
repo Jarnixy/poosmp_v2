@@ -31,6 +31,7 @@ public class PooItemGroups {
                     output.accept(PooItems.DDE_BLOCK);
                     output.accept(PooItems.MISSINGNO_BLOCK);
                     output.accept(PooItems.RED_POO_BLOCK);
+                    output.accept(PooItems.DARK_MATTER_POO_BLOCK);
                     output.accept(PooItems.DIM_MOSS_BLOCK);
                     output.accept(PooItems.DIM_MOSS_CARPET);
 
@@ -47,6 +48,7 @@ public class PooItemGroups {
                     output.accept(PooItems.NULL_SHARD);
                     output.accept(PooItems.POOP_STAR);
                     output.accept(PooItems.POOP_STAR_CORE);
+                    output.accept(PooItems.DARK_MATTER_POO_INGOT);
 
                     // utility items
                     output.accept(PooItems.WEDDING_RING);
@@ -94,6 +96,8 @@ public class PooItemGroups {
                     output.accept(PooItems.POOP_STAR_AXE);
                     output.accept(PooItems.POOP_STAR_SHOVEL);
                     output.accept(PooItems.POOP_STAR_HOE);
+                    if (PooSMPMod.JUST_HAMMERS_LOADED) PooHammers.ALL.forEach(output::accept);
+                    output.accept(PooItems.FLAMING_POO_BALL);
 
                     // sticks
                     output.accept(PooItems.POOP_STICK);

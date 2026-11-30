@@ -39,12 +39,15 @@
     "minecraft:redstone_block": 9.0,
     "minecraft:resin_clump": 0.1,
     "minecraft:rotten_flesh": 0.02,
+    "minecraft:shulker_shell": 50.0,
     "minecraft:slime_ball": 0.1,
     "minecraft:spider_eye": 0.04,
     "minecraft:stick": 0.02,
     "minecraft:string": 0.06,
     "minecraft:waxed_copper_block": 23.0,
     "minecraft:waxed_oxidized_copper": 26.0,
-    "poosmp:diamond_shard": 2.0
+    "poosmp:diamond_shard": 2.0,
+    "poosmp:red_poo_block": 36000.0,
+    "poosmp:red_poo_ingot": 4000.0
   }
 }

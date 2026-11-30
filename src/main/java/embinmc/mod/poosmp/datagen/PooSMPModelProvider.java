@@ -4,6 +4,7 @@ import embinmc.mod.poosmp.PooSMPMod;
 import embinmc.mod.poosmp.block.PooBlockFamilies;
 import embinmc.mod.poosmp.block.PooBlocks;
 import embinmc.mod.poosmp.item.PooEquipmentAssets;
+import embinmc.mod.poosmp.item.PooHammers;
 import embinmc.mod.poosmp.item.PooItems;
 import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
@@ -89,6 +90,7 @@ public class PooSMPModelProvider extends FabricModelProvider {
         gen.createTrivialCube(PooBlocks.DDE_BLOCK);
         gen.createTrivialCube(PooBlocks.BANKERS_TABLE);
         gen.createTrivialCube(PooBlocks.RED_POO_BLOCK);
+        gen.createTrivialCube(PooBlocks.DARK_MATTER_POO_BLOCK);
         gen.createTrivialCube(PooBlocks.DRAGON_ANNOYANCE);
         gen.createFullAndCarpetBlocks(PooBlocks.DIM_MOSS_BLOCK, PooBlocks.DIM_MOSS_CARPET);
         gen.createTrivialCube(PooBlocks.DEHEED_ANNOYANCE);
@@ -129,6 +131,10 @@ public class PooSMPModelProvider extends FabricModelProvider {
         gen.generateFlatItem(PooItems.DISC_STORY_OF_UNDERTALE, ModelTemplates.FLAT_ITEM);
         gen.generateFlatItem(PooItems.RAW_RED_POO, ModelTemplates.FLAT_ITEM);
         gen.generateFlatItem(PooItems.RED_POO_INGOT, ModelTemplates.FLAT_ITEM);
+        gen.generateFlatItem(PooItems.DARK_MATTER_POO_INGOT, ModelTemplates.FLAT_ITEM);
+        gen.generateFlatItem(PooItems.MAX_STIRNER, ModelTemplates.FLAT_ITEM);
+        gen.itemModelOutput.accept(PooItems.FLAMING_POO_BALL, ItemModelUtils.plainModel(ModelLocationUtils.getModelLocation(PooItems.FLAMING_POO_BALL)));
+        PooHammers.ALL.forEach(hammer -> gen.generateFlatItem(hammer, ModelTemplates.FLAT_HANDHELD_ITEM));
         gen.generateFlatItem(PooItems.RED_POO_UPGRADE_TEMPLATE, ModelTemplates.FLAT_ITEM);
         gen.generateFlatItem(PooItems.BANANA, ModelTemplates.FLAT_ITEM);
         gen.generateFlatItem(PooItems.GEAR, ModelTemplates.FLAT_ITEM);

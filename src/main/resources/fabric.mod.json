@@ -37,6 +37,7 @@
 		"strangeitems": ">=1.5.0"
 	},
 	"suggests": {
-		"travelersbackpack": "*"
+		"travelersbackpack": "*",
+		"justhammers": "*"
 	}
 }

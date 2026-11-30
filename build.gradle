@@ -42,6 +42,9 @@ dependencies {
 	//modImplementation "maven.modrinth:trinkets-updated:DHE2OnLP"
 	modImplementation "maven.modrinth:travelersbackpack:XbEGJQSG"
 
+	modCompileOnly "maven.modrinth:just-hammers:TLvzvEk6"
+	modLocalRuntime "maven.modrinth:just-hammers:TLvzvEk6"
+
 	modImplementation "maven.modrinth:forge-config-api-port:uXrWPsCu"
 	api 'com.electronwill.night-config:core:3.8.1'
 	api 'com.electronwill.night-config:toml:3.8.1'

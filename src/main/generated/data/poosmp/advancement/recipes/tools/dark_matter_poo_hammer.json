@@ -1,0 +1,40 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "justhammers"
+      ]
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_red_poo_destructor_hammer": {
+      "conditions": {
+        "items": [
+          {
+            "items": "poosmp:red_poo_destructor_hammer"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "poosmp:dark_matter_poo_hammer"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_red_poo_destructor_hammer"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "poosmp:dark_matter_poo_hammer"
+    ]
+  }
+}

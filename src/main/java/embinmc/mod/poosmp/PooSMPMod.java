@@ -1,5 +1,9 @@
 package embinmc.mod.poosmp;
 
+import embinmc.mod.poosmp.entity.PooEntities;
+import embinmc.mod.poosmp.item.PooHammers;
+import net.fabricmc.loader.api.FabricLoader;
+
 import embinmc.mod.poosmp.block.PooBlocks;
 import embinmc.mod.poosmp.command.PooSMPCommands;
 import embinmc.mod.poosmp.event.PooSMPEvents;
@@ -29,6 +33,7 @@ public class PooSMPMod implements ModInitializer {
 	// It is considered best practice to use your mod id as the logger's name.
 	// That way, it's clear which mod wrote info, warnings, and errors.
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
+	public static final boolean JUST_HAMMERS_LOADED = FabricLoader.getInstance().isModLoaded("justhammers");
 	public static final ResourceKey<Level> HYRULE = dimension("hyrule");
 	public static final ResourceKey<Level> MISSINGNO = dimension("missingno");
 	public static final ResourceKey<Level> DIMWORLD = dimension("dimworld");
@@ -42,7 +47,9 @@ public class PooSMPMod implements ModInitializer {
 		PooComponents.init();
 		PooSMPGameRules.acknowledge();
 		PooBlocks.init();
+		PooEntities.init();
 		PooItems.init();
+		if (JUST_HAMMERS_LOADED) PooHammers.init();
 		PooSMPEvents.register();
 		PooItemGroups.register();
 		PooSMPPoi.init();

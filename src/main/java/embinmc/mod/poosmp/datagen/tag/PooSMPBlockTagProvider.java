@@ -33,6 +33,7 @@ public class PooSMPBlockTagProvider extends FabricTagProvider.BlockTagProvider {
                 .add(PooBlocks.ANNOYANCE_SUS)
                 .add(PooBlocks.DDE_BLOCK)
                 .add(PooBlocks.RED_POO_BLOCK)
+                .add(PooBlocks.DARK_MATTER_POO_BLOCK)
                 .add(PooBlocks.RIGGED_STONE)
                 .add(PooBlocks.DRAGON_ANNOYANCE)
                 .add(PooBlocks.DEHEED_ANNOYANCE)

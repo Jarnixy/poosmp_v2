@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "poosmp:item/dark_matter_poo_hammer"
+  }
+}
