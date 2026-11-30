@@ -73,5 +73,6 @@ public class PooSMPBlockTagProvider extends FabricTagProvider.BlockTagProvider {
         ;
         this.builder(PooBlockTags.INCORRECT_FOR_RED_POO_TOOLS);
         this.builder(PooBlockTags.INCORRECT_FOR_POOP_STAR_TOOLS);
+        this.builder(BlockTags.ENDERMAN_HOLDABLE).setReplace(true);
     }
 }

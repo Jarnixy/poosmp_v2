@@ -65,5 +65,8 @@ public class PooSMPBiomeTagProvider extends FabricTagProvider<Biome> {
         this.builder(BiomeTags.HAS_WOODLAND_MANSION).setReplace(false)
                 .add(PooBiomes.DIMWORLD_GLOOMY_OCEAN)
         ;
+        this.builder(BiomeTags.HAS_TRIAL_CHAMBERS).setReplace(false)
+            .add(PooBiomes.DIMWORLD_DEPTHS)
+        ;
     }
 }
