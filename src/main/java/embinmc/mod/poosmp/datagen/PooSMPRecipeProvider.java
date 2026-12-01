@@ -365,7 +365,7 @@ public class PooSMPRecipeProvider extends FabricRecipeProvider {
                         .requires(Items.ECHO_SHARD)
                         .unlockedBy(getHasName(Items.ECHO_SHARD), this.has(Items.ECHO_SHARD))
                         .save(this.output);
-                this.shapeless(RecipeCategory.COMBAT, PooItems.FLAMING_POO_BALL)
+                this.shapeless(RecipeCategory.COMBAT, PooItems.FLAMING_POO_BALL, 8)
                         .requires(PooItems.RED_POO_INGOT)
                         .requires(Items.FLINT_AND_STEEL)
                         .unlockedBy(getHasName(PooItems.RED_POO_INGOT), this.has(PooItems.RED_POO_INGOT))
