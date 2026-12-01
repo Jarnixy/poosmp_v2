@@ -14,6 +14,8 @@ import embinmc.mod.poosmp.misc.PooSavedData;
 import embinmc.mod.poosmp.networking.PooMessages;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import embinmc.mod.poosmp.item.PooEnchantments;
+import net.minecraft.client.player.LocalPlayer;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.client.rendering.v1.BlockRenderLayerMap;
 import net.fabricmc.fabric.api.client.rendering.v1.ColorProviderRegistry;
@@ -38,6 +40,10 @@ import java.text.NumberFormat;
 import java.util.Locale;
 
 public class PooSMPClient implements ClientModInitializer {
+    private static boolean usedDoubleJump = false;
+    private static boolean wasJumpHeld = false;
+    private static double lastFallSpeed = 0;
+
     public static final Logger LOGGER = LoggerFactory.getLogger("poosmp/client");
     public static final OptionInstance<Boolean> EAT_PACKET_ERRORS = createBoolOption("option.poosmp.eat_packet_errors", true);
     public static final OptionInstance<Boolean> SHOW_BALANCE_ABOVE_ZERO = createBoolOption("option.poosmp.show_balance_above_zero", true);
@@ -109,6 +115,24 @@ public class PooSMPClient implements ClientModInitializer {
 
         EntityRenderers.register(PooEntities.FLAMING_POO_BALL, ThrownItemRenderer::new);
 
+        ClientTickEvents.END_CLIENT_TICK.register(PooSMPMod.id("jumptastic"), client -> {
+            // movement is client-authoritative, so the double jump only has to happen here
+            LocalPlayer player = client.player;
+            if (player == null) return;
+            // Bouncy: landing bounces you back up at 80% of your fall speed (sneak to land normally)
+            if (player.onGround() && lastFallSpeed < -0.5 && !player.isShiftKeyDown() && PooEnchantments.level(player, PooEnchantments.BOUNCY) > 0)
+                player.setDeltaMovement(player.getDeltaMovement().x, -lastFallSpeed * 0.8, player.getDeltaMovement().z);
+            lastFallSpeed = player.getDeltaMovement().y;
+            boolean jumpHeld = player.input.keyPresses.jump();
+            if (player.onGround() || player.isInWater() || player.onClimbable()) {
+                usedDoubleJump = false;
+            } else if (jumpHeld && !wasJumpHeld && !usedDoubleJump && !player.getAbilities().flying && !player.isFallFlying()
+                    && PooEnchantments.level(player, PooEnchantments.JUMPTASTIC) > 0) {
+                player.jumpFromGround();
+                usedDoubleJump = true;
+            }
+            wasJumpHeld = jumpHeld;
+        });
         ClientTickEvents.END_CLIENT_TICK.register(PooSMPMod.id("open_upgrades_screen"), client -> {
             while (openUpgradesScreen.consumeClick()) {
                 client.setScreen(new UpgradesScreen(client.screen));

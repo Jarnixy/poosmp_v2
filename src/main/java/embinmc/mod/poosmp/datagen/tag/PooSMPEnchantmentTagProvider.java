@@ -21,6 +21,27 @@ public class PooSMPEnchantmentTagProvider extends FabricTagProvider<Enchantment>
     protected void addTags(HolderLookup.@NonNull Provider wrapperLookup) {
         this.builder(EnchantmentTags.ARMOR_EXCLUSIVE).setReplace(true);
         this.builder(EnchantmentTags.BOW_EXCLUSIVE).setReplace(true);
+        this.builder(EnchantmentTags.NON_TREASURE) // enchanting table, villager trades, random loot
+            .add(PooEnchantments.ELURE)
+            .add(PooEnchantments.BOSSING_AROUND)
+            .add(PooEnchantments.HOMING)
+            .add(PooEnchantments.PORD_ASPECT)
+            .add(PooEnchantments.LIFESTEAL)
+            .add(PooEnchantments.EXECUTIONER)
+            .add(PooEnchantments.RIFTSTRIKE)
+            .add(PooEnchantments.PORD_FIT)
+            .add(PooEnchantments.THORNS_OF_POO)
+            .add(PooEnchantments.FEATHERWEIGHT)
+            .add(PooEnchantments.BOUNCY)
+            .add(PooEnchantments.MAGNET)
+            .add(PooEnchantments.REPLANT)
+            .add(PooEnchantments.VOLLEY)
+        ;
+        this.builder(EnchantmentTags.CURSE).add(PooEnchantments.CURSE_OF_POO).add(PooEnchantments.CURSE_OF_PORD);
+        // treasure like mending: not in the table, but tradeable and found in loot
+        this.builder(EnchantmentTags.TREASURE).add(PooEnchantments.JUMPTASTIC).add(PooEnchantments.EXPLOSIVE_TIP).add(PooEnchantments.CURSE_OF_POO).add(PooEnchantments.CURSE_OF_PORD);
+        this.builder(EnchantmentTags.TRADEABLE).add(PooEnchantments.JUMPTASTIC).add(PooEnchantments.EXPLOSIVE_TIP).add(PooEnchantments.CURSE_OF_POO).add(PooEnchantments.CURSE_OF_PORD);
+        this.builder(EnchantmentTags.ON_RANDOM_LOOT).add(PooEnchantments.JUMPTASTIC).add(PooEnchantments.EXPLOSIVE_TIP).add(PooEnchantments.CURSE_OF_POO).add(PooEnchantments.CURSE_OF_PORD);
         this.builder(PooEnchantments.Tags.BANKER_LOW)
             .add(Enchantments.EFFICIENCY)
             .add(Enchantments.PROJECTILE_PROTECTION)

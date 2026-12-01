@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "a": "poosmp:poop_star_core",
+    "b": "poosmp:warp_stick",
+    "c": "poosmp:red_poo_block"
+  },
+  "pattern": [
+    " a ",
+    "cbc",
+    " b "
+  ],
+  "result": {
+    "count": 1,
+    "id": "poosmp:abyssal_riftblade"
+  }
+}

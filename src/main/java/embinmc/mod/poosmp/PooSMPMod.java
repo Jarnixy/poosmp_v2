@@ -1,5 +1,6 @@
 package embinmc.mod.poosmp;
 
+import embinmc.mod.poosmp.item.PooEnchantmentEvents;
 import embinmc.mod.poosmp.entity.PooEntities;
 import embinmc.mod.poosmp.item.PooHammers;
 import net.fabricmc.loader.api.FabricLoader;
@@ -51,6 +52,7 @@ public class PooSMPMod implements ModInitializer {
 		PooItems.init();
 		if (JUST_HAMMERS_LOADED) PooHammers.init();
 		PooSMPEvents.register();
+		PooEnchantmentEvents.register();
 		PooItemGroups.register();
 		PooSMPPoi.init();
 		PooMessages.register();

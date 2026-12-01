@@ -1,0 +1,21 @@
+{
+  "anvil_cost": 4,
+  "description": {
+    "color": "#2FD3C8",
+    "text": "Riftstrike"
+  },
+  "max_cost": {
+    "base": 50,
+    "per_level_above_first": 0
+  },
+  "max_level": 1,
+  "min_cost": {
+    "base": 20,
+    "per_level_above_first": 0
+  },
+  "slots": [
+    "mainhand"
+  ],
+  "supported_items": "poosmp:abyssal_riftblade",
+  "weight": 2
+}

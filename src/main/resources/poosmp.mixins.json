@@ -3,15 +3,20 @@
   "package": "embinmc.mod.poosmp.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "AbstractArrowMixin",
     "BackpackWrapperMixin",
+    "BlockMixin",
     "CachedUserNameResolverMixin",
+    "EnchantmentMenuMixin",
     "EntityMixin",
     "ServerMixin",
     "ItemMixin",
     "ItemStackMixin",
+    "LivingEntityMixin",
     "PlayerListMixin",
     "ResultSlotMixin",
     "TradeMixin",
+    "TripWireHookBlockMixin",
     "backpackfix.BackpackMixin"
   ],
   "injectors": {

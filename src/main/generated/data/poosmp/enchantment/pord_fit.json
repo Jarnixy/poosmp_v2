@@ -1,0 +1,85 @@
+{
+  "anvil_cost": 4,
+  "description": {
+    "color": "#55FF55",
+    "text": "Pord Fit"
+  },
+  "effects": {
+    "minecraft:tick": [
+      {
+        "effect": {
+          "type": "minecraft:apply_mob_effect",
+          "max_amplifier": 0.0,
+          "max_duration": 2.0,
+          "min_amplifier": 0.0,
+          "min_duration": 2.0,
+          "to_apply": "minecraft:speed"
+        },
+        "requirements": {
+          "condition": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "equipment": {
+              "chest": {
+                "items": "#minecraft:chest_armor"
+              },
+              "feet": {
+                "items": "#minecraft:foot_armor"
+              },
+              "head": {
+                "items": "#minecraft:head_armor"
+              },
+              "legs": {
+                "items": "#minecraft:leg_armor"
+              }
+            }
+          }
+        }
+      },
+      {
+        "effect": {
+          "type": "minecraft:apply_mob_effect",
+          "max_amplifier": 0.0,
+          "max_duration": 2.0,
+          "min_amplifier": 0.0,
+          "min_duration": 2.0,
+          "to_apply": "minecraft:strength"
+        },
+        "requirements": {
+          "condition": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "equipment": {
+              "chest": {
+                "items": "#minecraft:chest_armor"
+              },
+              "feet": {
+                "items": "#minecraft:foot_armor"
+              },
+              "head": {
+                "items": "#minecraft:head_armor"
+              },
+              "legs": {
+                "items": "#minecraft:leg_armor"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "max_cost": {
+    "base": 50,
+    "per_level_above_first": 0
+  },
+  "max_level": 1,
+  "min_cost": {
+    "base": 20,
+    "per_level_above_first": 0
+  },
+  "slots": [
+    "chest"
+  ],
+  "supported_items": "#minecraft:enchantable/chest_armor",
+  "weight": 2
+}

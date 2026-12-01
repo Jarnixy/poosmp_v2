@@ -57,6 +57,8 @@ public class PooItemGroups {
                     output.accept(PooItems.ENCHANTED_TOTEM_OF_HEALTH);
                     output.accept(PooItems.ENCHANTED_TOTEM_OF_REACH);
                     output.accept(PooItems.MAGIC_DEVICE);
+                    output.accept(PooItems.BOOST_THERMOMETER_COLD);
+                    output.accept(PooItems.BOOST_THERMOMETER_HOT);
                     output.accept(PooItems.RIGGED_STONE);
                     output.accept(PooItems.FLAMING_POO_BALL);
 
@@ -93,6 +95,7 @@ public class PooItemGroups {
                     output.accept(PooItems.POOP_STAR_LEGGINGS);
                     output.accept(PooItems.POOP_STAR_BOOTS);
                     output.accept(PooItems.POOP_STAR_SWORD);
+                    output.accept(PooItems.ABYSSAL_RIFTBLADE);
                     output.accept(PooItems.POOP_STAR_PICKAXE);
                     output.accept(PooItems.POOP_STAR_AXE);
                     output.accept(PooItems.POOP_STAR_SHOVEL);

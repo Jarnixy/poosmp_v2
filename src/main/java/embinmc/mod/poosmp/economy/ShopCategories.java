@@ -30,6 +30,8 @@ public interface ShopCategories {
     ResourceKey<ShopCategory> NATURE = key("nature");
     ResourceKey<ShopCategory> MISC = key("misc");
     ResourceKey<ShopCategory> DYES = key("dyes");
+    ResourceKey<ShopCategory> MOB_DROPS = key("mob_drops");
+    ResourceKey<ShopCategory> TREASURE = key("treasure");
 
     private static ResourceKey<ShopCategory> key(String id) {
         return ResourceKey.create(PooRegistries.Keys.SHOP_CATEGORY, PooSMPMod.id(id));
@@ -137,6 +139,21 @@ public interface ShopCategories {
                     .setVal(Items.BASALT, 0.06)
                     .setVal(Items.BLACKSTONE, 0.06)
                     .setVal(Items.WHEAT, 0.06)
+                    .setVal(Items.CARROT, 0.06)
+                    .setVal(Items.POTATO, 0.06)
+                    .setVal(Items.BEETROOT, 0.06)
+                    .setVal(Items.PUMPKIN, 0.2)
+                    .setVal(Items.MELON_SLICE, 0.04)
+                    .setVal(Items.CACTUS, 0.06)
+                    .setVal(Items.BAMBOO, 0.02)
+                    .setVal(Items.KELP, 0.02)
+                    .setVal(Items.COCOA_BEANS, 0.06)
+                    .setVal(Items.NETHER_WART, 0.1)
+                    .setVal(Items.SWEET_BERRIES, 0.04)
+                    .setVal(Items.EGG, 0.04)
+                    .setVal(Items.CHORUS_FRUIT, 0.1)
+                    .setVal(Items.HONEY_BOTTLE, 0.5)
+                    .setVal(Items.AMETHYST_SHARD, 0.2)
                     .setVal(Items.OBSIDIAN, 1)
                     .setVal(Items.TUFF, RARE_STONE)
                     .build();
@@ -152,6 +169,33 @@ public interface ShopCategories {
                     .setVal(Items.NETHER_BRICK, 0.02)
                     .setVal(PooItems.RED_NETHER_BRICK, 0.04)
                     .setVal(Items.BOOK, BOOK)
+                    .build();
+                // mob farms as income; sells for half unless a sell price is given
+                this.category(MOB_DROPS, "Mob Drops", Items.BLAZE_ROD)
+                    .setVal(Items.BLAZE_ROD, 2)
+                    .setVal(Items.BREEZE_ROD, 4)
+                    .setVal(Items.GHAST_TEAR, 10)
+                    .setVal(Items.PHANTOM_MEMBRANE, 4) // banker price
+                    .setVal(Items.RABBIT_FOOT, 2)
+                    .setVal(Items.ARMADILLO_SCUTE, 2)
+                    .setVal(Items.TURTLE_SCUTE, 6)
+                    .setVal(Items.NAUTILUS_SHELL, 10)
+                    .setVal(Items.PRISMARINE_SHARD, 0.2)
+                    .setVal(Items.PRISMARINE_CRYSTALS, 0.2)
+                    .setVal(Items.MAGMA_CREAM, 0.5)
+                    .setVal(Items.DRAGON_BREATH, 4)
+                    .setVal(Items.WITHER_SKELETON_SKULL, 100, 50)
+                    .setVal(Items.TOTEM_OF_UNDYING, 300, 50)
+                    .build();
+                // one-off finds; high buy price so the shop doesn't become the cheap source
+                this.category(TREASURE, "Treasure", Items.HEART_OF_THE_SEA)
+                    .setVal(Items.HEART_OF_THE_SEA, 200)
+                    .setVal(Items.HEAVY_CORE, 2000, 500)
+                    .setVal(Items.ENCHANTED_GOLDEN_APPLE, 2000, 400)
+                    .setVal(Items.DRAGON_HEAD, 1000, 250)
+                    .setVal(Items.SNIFFER_EGG, 100, 20)
+                    .setVal(Items.GOAT_HORN, 40, 10)
+                    .setVal(ItemTags.DECORATED_POT_SHERDS, 20, 5)
                     .build();
                 this.category(DYES, "Dyes & Colored Blocks", Items.RED_DYE)
                     .setVal(Items.WHITE_DYE,      DYE)

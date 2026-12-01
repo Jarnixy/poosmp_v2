@@ -1,0 +1,31 @@
+{
+  "display_icon": "minecraft:heart_of_the_sea",
+  "display_name": "Treasure",
+  "price_map": {
+    "#minecraft:decorated_pot_sherds": {
+      "price": 20.0,
+      "sell_value": 5.0
+    },
+    "minecraft:dragon_head": {
+      "price": 1000.0,
+      "sell_value": 250.0
+    },
+    "minecraft:enchanted_golden_apple": {
+      "price": 2000.0,
+      "sell_value": 400.0
+    },
+    "minecraft:goat_horn": {
+      "price": 40.0,
+      "sell_value": 10.0
+    },
+    "minecraft:heart_of_the_sea": 200.0,
+    "minecraft:heavy_core": {
+      "price": 2000.0,
+      "sell_value": 500.0
+    },
+    "minecraft:sniffer_egg": {
+      "price": 100.0,
+      "sell_value": 20.0
+    }
+  }
+}
