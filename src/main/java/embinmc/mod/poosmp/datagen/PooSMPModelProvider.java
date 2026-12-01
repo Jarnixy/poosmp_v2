@@ -132,9 +132,6 @@ public class PooSMPModelProvider extends FabricModelProvider {
         gen.generateFlatItem(PooItems.RAW_RED_POO, ModelTemplates.FLAT_ITEM);
         gen.generateFlatItem(PooItems.RED_POO_INGOT, ModelTemplates.FLAT_ITEM);
         gen.generateFlatItem(PooItems.DARK_MATTER_POO_INGOT, ModelTemplates.FLAT_ITEM);
-        gen.generateFlatItem(PooItems.MAX_STIRNER, ModelTemplates.FLAT_ITEM);
-        gen.itemModelOutput.accept(PooItems.FLAMING_POO_BALL, ItemModelUtils.plainModel(ModelLocationUtils.getModelLocation(PooItems.FLAMING_POO_BALL)));
-        PooHammers.ALL.forEach(hammer -> gen.generateFlatItem(hammer, ModelTemplates.FLAT_HANDHELD_ITEM));
         gen.generateFlatItem(PooItems.RED_POO_UPGRADE_TEMPLATE, ModelTemplates.FLAT_ITEM);
         gen.generateFlatItem(PooItems.BANANA, ModelTemplates.FLAT_ITEM);
         gen.generateFlatItem(PooItems.GEAR, ModelTemplates.FLAT_ITEM);
@@ -149,6 +146,9 @@ public class PooSMPModelProvider extends FabricModelProvider {
         gen.generateFlatItem(PooItems.POOP_STAR, ModelTemplates.FLAT_ITEM);
         gen.generateFlatItem(PooItems.POOP_STAR_CORE, ModelTemplates.FLAT_ITEM);
         gen.generateFlatItem(PooItems.POOP_STAR_UPGRADE_TEMPLATE, ModelTemplates.FLAT_ITEM);
+        gen.itemModelOutput.accept(PooItems.FLAMING_POO_BALL, ItemModelUtils.plainModel(ModelLocationUtils.getModelLocation(PooItems.FLAMING_POO_BALL)));
+        PooHammers.ALL.forEach(hammer -> gen.generateFlatItem(hammer, ModelTemplates.FLAT_HANDHELD_ITEM));
+        gen.generateFlatItem(PooItems.MAX_STIRNER, ModelTemplates.FLAT_ITEM);
     }
 
     private void generateTrimmedTools(@NonNull ItemModelGenerators gen) {

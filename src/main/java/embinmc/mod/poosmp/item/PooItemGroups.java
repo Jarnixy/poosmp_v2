@@ -139,6 +139,7 @@ public class PooItemGroups {
 
                     // misc
                     output.accept(PooItems.PENIS_BLOCK);
+                    output.accept(PooItems.MAX_STIRNER);
                 }).build()
         );
     }

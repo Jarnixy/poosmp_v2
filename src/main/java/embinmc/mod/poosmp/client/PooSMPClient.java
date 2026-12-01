@@ -1,7 +1,7 @@
 package embinmc.mod.poosmp.client;
 
 import embinmc.mod.poosmp.entity.PooEntities;
-import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
+import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 
 import com.mojang.blaze3d.platform.InputConstants;
@@ -107,7 +107,7 @@ public class PooSMPClient implements ClientModInitializer {
 
         PooMessages.registerS2C();
 
-        EntityRendererRegistry.register(PooEntities.FLAMING_POO_BALL, ThrownItemRenderer::new);
+        EntityRenderers.register(PooEntities.FLAMING_POO_BALL, ThrownItemRenderer::new);
 
         ClientTickEvents.END_CLIENT_TICK.register(PooSMPMod.id("open_upgrades_screen"), client -> {
             while (openUpgradesScreen.consumeClick()) {
