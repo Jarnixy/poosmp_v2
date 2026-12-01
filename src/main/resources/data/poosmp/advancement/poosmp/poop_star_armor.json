@@ -1,5 +1,5 @@
 {
-  "parent": "poosmp:poosmp/red_poo_armor",
+  "parent": "poosmp:poosmp/obtain_red_poo",
   "criteria": {
     "poop_star_armor": {
       "conditions": {
