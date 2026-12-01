@@ -1,13 +1,4 @@
 {
-	"item.no":{
-		"subtitle":"subtitles.poosmp.item.no",
-		"sounds":[
-			{
-				"name":"poosmp:no",
-				"stream":true
-			}
-		]
-	},
 	"music_disc.trifecta_cap":{
 		"category": "record",
 		"sounds": [
@@ -145,6 +136,15 @@
 		"sounds":[
 			{
 				"name":"poosmp:records/hurt_sm64_soundfont",
+				"stream":true
+			}
+		]
+	},
+	"item.no":{
+		"subtitle":"subtitles.poosmp.item.no",
+		"sounds":[
+			{
+				"name":"poosmp:no",
 				"stream":true
 			}
 		]

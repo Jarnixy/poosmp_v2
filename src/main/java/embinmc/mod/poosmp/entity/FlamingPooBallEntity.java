@@ -28,7 +28,7 @@ import java.util.UUID;
 
 public class FlamingPooBallEntity extends Entity implements ItemSupplier {
     public static final double SPEED = 8.0 / 20.0;
-    private static final double MAX_DISTANCE = 100.0;
+    private static final double MAX_DISTANCE = 50.0;
     private @Nullable UUID owner;
     private final ItemStack displayStack = new ItemStack(PooItems.RAW_RED_POO);
     private final Set<Integer> hit = new HashSet<>();

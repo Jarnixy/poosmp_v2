@@ -90,10 +90,10 @@ public class PooSMPModelProvider extends FabricModelProvider {
         gen.createTrivialCube(PooBlocks.DDE_BLOCK);
         gen.createTrivialCube(PooBlocks.BANKERS_TABLE);
         gen.createTrivialCube(PooBlocks.RED_POO_BLOCK);
-        gen.createTrivialCube(PooBlocks.DARK_MATTER_POO_BLOCK);
         gen.createTrivialCube(PooBlocks.DRAGON_ANNOYANCE);
         gen.createFullAndCarpetBlocks(PooBlocks.DIM_MOSS_BLOCK, PooBlocks.DIM_MOSS_CARPET);
         gen.createTrivialCube(PooBlocks.DEHEED_ANNOYANCE);
+        gen.createTrivialCube(PooBlocks.DARK_MATTER_POO_BLOCK);
     }
 
     @Override // FOR NEW ITEMS

@@ -30,7 +30,6 @@ public class PooSMPBlockLootTableProvider extends FabricBlockLootTableProvider {
         this.add(PooBlocks.PENIS_BLOCK, block -> this.createSingleItemTableWithSilkTouch(block, Blocks.DIRT));
         this.dropSelf(PooBlocks.BANKERS_TABLE);
         this.dropSelf(PooBlocks.RED_POO_BLOCK);
-        this.dropSelf(PooBlocks.DARK_MATTER_POO_BLOCK);
         this.dropSelf(PooBlocks.DRAGON_ANNOYANCE);
         this.dropSelf(PooBlocks.FAKE_DIRT);
         this.dropSelf(PooBlocks.FAKE_GRASS_BLOCK);
@@ -41,5 +40,6 @@ public class PooSMPBlockLootTableProvider extends FabricBlockLootTableProvider {
         this.dropSelf(PooBlocks.DEHEED_ANNOYANCE);
         this.add(Blocks.GLASS, glass -> this.createSingleItemTableWithSilkTouch(glass, PooItems.GLASS_SHARD, UniformGenerator.between(5f, 9f)));
         this.add(Blocks.GLASS_PANE, glass -> this.createSingleItemTableWithSilkTouch(glass, PooItems.GLASS_SHARD, UniformGenerator.between(1f, 3f)));
+        this.dropSelf(PooBlocks.DARK_MATTER_POO_BLOCK);
     }
 }
