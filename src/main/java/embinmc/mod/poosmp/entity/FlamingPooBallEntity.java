@@ -122,16 +122,11 @@ public class FlamingPooBallEntity extends Entity implements ItemSupplier {
     protected void readAdditionalSaveData(ValueInput input) {
         this.travelled = input.getDoubleOr("Travelled", 0.0);
         this.owner = input.read("Owner", UUIDUtil.CODEC).orElse(null);
-        this.hit.clear();
-        input.getIntArray("HitEntities").ifPresent(ids -> {
-            for (int id : ids) this.hit.add(id);
-        });
     }
 
     @Override
     protected void addAdditionalSaveData(ValueOutput output) {
         output.putDouble("Travelled", this.travelled);
         output.storeNullable("Owner", UUIDUtil.CODEC, this.owner);
-        output.putIntArray("HitEntities", this.hit.stream().mapToInt(Integer::intValue).toArray());
     }
 }
