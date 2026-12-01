@@ -13,10 +13,6 @@
     "minecraft:prismarine_crystals": 0.2,
     "minecraft:prismarine_shard": 0.2,
     "minecraft:rabbit_foot": 2.0,
-    "minecraft:totem_of_undying": {
-      "price": 300.0,
-      "sell_value": 50.0
-    },
     "minecraft:turtle_scute": 6.0,
     "minecraft:wither_skeleton_skull": {
       "price": 100.0,

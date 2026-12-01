@@ -1,7 +1,9 @@
 package embinmc.mod.poosmp.upgrade;
 
 import embinmc.mod.poosmp.PooSMPMod;
+import embinmc.mod.poosmp.datagen.UpgradeProvider;
 import embinmc.mod.poosmp.misc.PooRegistries;
+import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.ResourceKey;
 
 public interface Upgrades {
@@ -22,5 +24,10 @@ public interface Upgrades {
 
     private static ResourceKey<Upgrade> create(String id) {
         return ResourceKey.create(PooRegistries.Keys.UPGRADE, PooSMPMod.id(id));
+    }
+
+    static void bootstrap(BootstrapContext<Upgrade> context) {
+        UpgradeProvider provider = new UpgradeProvider(context);
+        provider.bootstrap();
     }
 }

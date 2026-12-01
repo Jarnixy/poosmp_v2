@@ -7,6 +7,7 @@ import embinmc.mod.poosmp.economy.ShopCategories;
 import embinmc.mod.poosmp.misc.PooBiomes;
 import embinmc.mod.poosmp.misc.PooPaintings;
 import embinmc.mod.poosmp.misc.PooRegistries;
+import embinmc.mod.poosmp.upgrade.Upgrades;
 import net.fabricmc.fabric.api.datagen.v1.DataGeneratorEntrypoint;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator;
 import net.minecraft.core.RegistrySetBuilder;
@@ -30,8 +31,6 @@ public class PooSMPModDataGenerator implements DataGeneratorEntrypoint {
 
 		pack.addProvider(PooSMPRegistriesProvider::new);
 
-		pack.addProvider(UpgradeProvider::new);
-
 		pack.addProvider(PooSMPBlockLootTableProvider::new);
 		pack.addProvider(PooSMPRecipeProvider::new);
 		pack.addProvider(PooSMPModelProvider::new);
@@ -49,5 +48,6 @@ public class PooSMPModDataGenerator implements DataGeneratorEntrypoint {
 		});
 		registryBuilder.add(PooRegistries.Keys.SHOP_CATEGORY, ShopCategories::bootstrap);
 		registryBuilder.add(PooRegistries.Keys.MARRIAGE, PooSMPRegistriesProvider::marriageBootstrap);
+		registryBuilder.add(PooRegistries.Keys.UPGRADE, Upgrades::bootstrap);
 	}
 }

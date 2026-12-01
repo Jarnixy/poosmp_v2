@@ -25,6 +25,7 @@ import net.minecraft.util.CommonColors;
 import net.minecraft.world.entity.player.Player;
 
 import java.util.List;
+import java.util.Optional;
 
 public class UpgradesListWidget extends ContainerObjectSelectionList<UpgradesListWidget.UpgradeEntry> {
     private UpgradesScreen parent;
@@ -34,7 +35,10 @@ public class UpgradesListWidget extends ContainerObjectSelectionList<UpgradesLis
         super(client, parent.width, parent.layout.getContentHeight(), parent.layout.getHeaderHeight(), 22);
         this.parent = parent;
         RegistryAccess registryLookup = client.player.registryAccess();
-        this.upgradeRegistry = registryLookup.lookupOrThrow(PooRegistries.Keys.UPGRADE);
+        Optional<Registry<Upgrade>> optionalRegistry = registryLookup.lookup(PooRegistries.Keys.UPGRADE);
+        if (optionalRegistry.isEmpty())
+            return;
+        this.upgradeRegistry = optionalRegistry.orElseThrow();
 
         for (Upgrade upgrade : this.upgradeRegistry) {
             this.addEntry(new UpgradeEntry(upgrade, client.player, this.upgradeRegistry));

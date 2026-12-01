@@ -2,11 +2,13 @@ package embinmc.mod.poosmp.datagen;
 
 import embinmc.mod.poosmp.PooSMPMod;
 import embinmc.mod.poosmp.misc.PooRegistries;
+import embinmc.mod.poosmp.misc.QuickBootstrapLoader;
 import embinmc.mod.poosmp.misc.Temporary;
 import embinmc.mod.poosmp.upgrade.*;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
@@ -28,68 +30,63 @@ import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 
-public class UpgradeProvider extends PooCodecDataProvider<Upgrade> {
-    protected UpgradeProvider(FabricDataOutput dataOutput, CompletableFuture<HolderLookup.Provider> registriesFuture) {
-        super(dataOutput, registriesFuture, PooRegistries.Keys.UPGRADE, Upgrade.DIRECT_CODEC);
+public class UpgradeProvider extends QuickBootstrapLoader<Upgrade> {
+    public UpgradeProvider(BootstrapContext<Upgrade> context) {
+        super(context);
     }
 
     @Override
-    public @NonNull String getName() {
-        return "PooSMP Upgrade Provider";
-    }
-
-    @Override
-    public void generate(HolderLookup.@NonNull Provider provider) {
+    public void bootstrap() {
         this.attributeUpgrade(Upgrades.HEALTH_INCREASE)
-                .addAttribute(Attributes.MAX_HEALTH, 2, AttributeModifier.Operation.ADD_VALUE)
-                .setIcon(Items.ENCHANTED_GOLDEN_APPLE)
-                .setPrice(5000D)
-                .setPriceMult(0.25D)
-                .build();
+            .addAttribute(Attributes.MAX_HEALTH, 2, AttributeModifier.Operation.ADD_VALUE)
+            .setIcon(Items.ENCHANTED_GOLDEN_APPLE)
+            .setPrice(5000D)
+            .setPriceMult(0.25D)
+            .build();
         this.attributeUpgrade(Upgrades.ENTITY_REACH_INCREASE)
-                .addAttribute(Attributes.ENTITY_INTERACTION_RANGE, 1, AttributeModifier.Operation.ADD_VALUE)
-                .setMaxPurchases(10)
-                .setIcon(Items.ZOMBIE_HEAD)
-                .setPrice(1600D)
-                .build();
+            .addAttribute(Attributes.ENTITY_INTERACTION_RANGE, 1, AttributeModifier.Operation.ADD_VALUE)
+            .setMaxPurchases(10)
+            .setIcon(Items.ZOMBIE_HEAD)
+            .setPrice(1600D)
+            .build();
         this.attributeUpgrade(Upgrades.BLOCK_REACH_INCREASE)
-                .addAttribute(Attributes.BLOCK_INTERACTION_RANGE, 1, AttributeModifier.Operation.ADD_VALUE)
-                .setMaxPurchases(10)
-                .setIcon(Items.STONE)
-                .setPrice(1200D)
-                .build();
+            .addAttribute(Attributes.BLOCK_INTERACTION_RANGE, 1, AttributeModifier.Operation.ADD_VALUE)
+            .setMaxPurchases(10)
+            .setIcon(Items.STONE)
+            .setPrice(1200D)
+            .build();
         this.statusEffectUpgrade(Upgrades.FIRE_RESISTANCE)
-                .setEffect(MobEffects.FIRE_RESISTANCE, 0)
-                .setIcon(Items.MAGMA_BLOCK)
-                .setPrice(180_000D)
-                .build();
+            .setEffect(MobEffects.FIRE_RESISTANCE, 0)
+            .setIcon(Items.MAGMA_BLOCK)
+            .setPrice(180_000D)
+            .build();
         this.statusEffectUpgrade(Upgrades.RESISTANCE_2)
-                .setEffect(MobEffects.RESISTANCE, 1)
-                .setIcon(Items.SHIELD)
-                .setPrice(150_000D)
-                .build();
+            .setEffect(MobEffects.RESISTANCE, 1)
+            .setIcon(Items.SHIELD)
+            .setPrice(150_000D)
+            .build();
         this.attributeUpgrade(Upgrades.MINING_SPEED_INCREASE)
-                .addAttribute(Attributes.MINING_EFFICIENCY, 2, AttributeModifier.Operation.ADD_VALUE)
-                .setMaxPurchases(30)
-                .setIcon(Items.IRON_PICKAXE)
-                .setPrice(1000D)
-                .setPriceMult(0.15D)
-                .build();
+            .addAttribute(Attributes.MINING_EFFICIENCY, 2, AttributeModifier.Operation.ADD_VALUE)
+            .setMaxPurchases(30)
+            .setIcon(Items.IRON_PICKAXE)
+            .setPrice(1000D)
+            .setPriceMult(0.15D)
+            .build();
         this.statusEffectUpgrade(Upgrades.STRENGTH_2)
-                .setEffect(MobEffects.STRENGTH, 1)
-                .setIcon(Items.NETHERITE_SWORD)
-                .setPrice(150_000D)
-                .build();
+            .setEffect(MobEffects.STRENGTH, 1)
+            .setIcon(Items.NETHERITE_SWORD)
+            .setPrice(150_000D)
+            .build();
         this.statusEffectUpgrade(Upgrades.TRIAL_OMEN)
-                .setEffect(MobEffects.TRIAL_OMEN, 0)
-                .setIcon(Items.OMINOUS_TRIAL_KEY)
-                .setPrice(24_000D)
-                .build();
+            .setEffect(MobEffects.TRIAL_OMEN, 0)
+            .setIcon(Items.OMINOUS_TRIAL_KEY)
+            .setPrice(24_000D)
+            .build();
         this.statusEffectUpgrade(Upgrades.WATER_BREATHING)
-                .setEffect(MobEffects.WATER_BREATHING, 0)
-                .setIcon(Items.WATER_BUCKET)
-                .setPrice(120_000D)
-                .build();
+            .setEffect(MobEffects.WATER_BREATHING, 0)
+            .setIcon(Items.WATER_BUCKET)
+            .setPrice(120_000D)
+            .build();
         this.statusEffectUpgrade(Upgrades.DOLPHINS_GRACE)
             .setEffect(MobEffects.DOLPHINS_GRACE, 0)
             .setIcon(Items.COD)
@@ -150,7 +147,7 @@ public class UpgradeProvider extends PooCodecDataProvider<Upgrade> {
 
         public void build() {
             Upgrade upgrade = this.buildUpgrade();
-            UpgradeProvider.this.provider.accept(this.key.identifier(), upgrade);
+            UpgradeProvider.this.context().register(this.key, upgrade);
         }
 
         public UpgradeBuilder setIcon(Item icon) {
