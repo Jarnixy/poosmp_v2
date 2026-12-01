@@ -10,6 +10,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Items;
 import org.jspecify.annotations.NonNull;
+import pro.mikey.justhammers.HammerTags;
 
 import java.util.concurrent.CompletableFuture;
 
@@ -264,5 +265,13 @@ public class PooSMPItemTagProvider extends FabricTagProvider.ItemTagProvider {
             .add(PooItems.RED_POO_BOOTS)
         ;
         this.builder(PooItemTags.POOP_STAR_REPAIR_ITEMS).add(PooItemKeys.POOP_STAR);
+        this.builder(HammerTags.HAMMERS)
+            .add(PooItemKeys.RED_POO_HAMMER)
+            .add(PooItemKeys.RED_POO_IMPACT_HAMMER)
+            .add(PooItemKeys.RED_POO_REINFORCED_HAMMER)
+            .add(PooItemKeys.RED_POO_REINFORCED_IMPACT_HAMMER)
+            .add(PooItemKeys.RED_POO_DESTRUCTOR_HAMMER)
+            .add(PooItemKeys.DARK_MATTER_POO_HAMMER)
+        ;
     }
 }
