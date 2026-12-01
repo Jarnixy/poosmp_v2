@@ -75,10 +75,6 @@ public interface PooItemKeys {
     ResourceKey<Item> SCREW =                         create("screw");
     ResourceKey<Item> GLASS_SHARD =                   create("glass_shard");
     ResourceKey<Item> MAGIC_DEVICE =                  create("magic_device");
-    ResourceKey<Item> ABYSSAL_RIFTBLADE =             create("abyssal_riftblade");
-    ResourceKey<Item> BOOST_THERMOMETER_COLD =        create("boost_thermometer_cold");
-    ResourceKey<Item> BOOST_THERMOMETER_HOT =         create("boost_thermometer_hot");
-    ResourceKey<Item> BOOST_THERMOMETER_PORD =        create("boost_thermometer_pord");
     ResourceKey<Item> NULL_SHARD =                    create("null_shard");
     ResourceKey<Item> NULL_STICK =                    create("null_stick");
     ResourceKey<Item> JUMPSCARE_STICK =               create("jumpscare_stick");
@@ -138,4 +134,8 @@ public interface PooItemKeys {
     ResourceKey<Item> RED_POO_REINFORCED_IMPACT_HAMMER = create("red_poo_reinforced_impact_hammer");
     ResourceKey<Item> RED_POO_DESTRUCTOR_HAMMER =        create("red_poo_destructor_hammer");
     ResourceKey<Item> DARK_MATTER_POO_HAMMER =           create("dark_matter_poo_hammer");
+    ResourceKey<Item> ABYSSAL_RIFTBLADE =                create("abyssal_riftblade");
+    ResourceKey<Item> BOOST_THERMOMETER_COLD =           create("boost_thermometer_cold");
+    ResourceKey<Item> BOOST_THERMOMETER_HOT =            create("boost_thermometer_hot");
+    ResourceKey<Item> BOOST_THERMOMETER_PORD =           create("boost_thermometer_pord");
 }

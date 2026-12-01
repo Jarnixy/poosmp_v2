@@ -57,10 +57,11 @@ public class PooItemGroups {
                     output.accept(PooItems.ENCHANTED_TOTEM_OF_HEALTH);
                     output.accept(PooItems.ENCHANTED_TOTEM_OF_REACH);
                     output.accept(PooItems.MAGIC_DEVICE);
-                    output.accept(PooItems.BOOST_THERMOMETER_COLD);
-                    output.accept(PooItems.BOOST_THERMOMETER_HOT);
                     output.accept(PooItems.RIGGED_STONE);
                     output.accept(PooItems.FLAMING_POO_BALL);
+                    output.accept(PooItems.BOOST_THERMOMETER_COLD);
+                    output.accept(PooItems.BOOST_THERMOMETER_HOT);
+                    output.accept(PooItems.BOOST_THERMOMETER_PORD);
 
                     // warp sticks
                     output.accept(PooItems.WARP_STICK);
@@ -95,12 +96,12 @@ public class PooItemGroups {
                     output.accept(PooItems.POOP_STAR_LEGGINGS);
                     output.accept(PooItems.POOP_STAR_BOOTS);
                     output.accept(PooItems.POOP_STAR_SWORD);
-                    output.accept(PooItems.ABYSSAL_RIFTBLADE);
                     output.accept(PooItems.POOP_STAR_PICKAXE);
                     output.accept(PooItems.POOP_STAR_AXE);
                     output.accept(PooItems.POOP_STAR_SHOVEL);
                     output.accept(PooItems.POOP_STAR_HOE);
                     if (PooSMPMod.JUST_HAMMERS_LOADED) PooHammers.ALL.forEach(output::accept);
+                    output.accept(PooItems.ABYSSAL_RIFTBLADE);
 
                     // sticks
                     output.accept(PooItems.POOP_STICK);

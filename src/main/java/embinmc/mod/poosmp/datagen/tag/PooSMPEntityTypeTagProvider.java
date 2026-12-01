@@ -33,12 +33,12 @@ public class PooSMPEntityTypeTagProvider extends FabricTagProvider.EntityTypeTag
                 .add(EntityType.WOLF)
                 .add(EntityType.CAT)
         ;
-        this.valueLookupBuilder(PooEntityTags.BOSSES)
-                .add(EntityType.ENDER_DRAGON)
-                .add(EntityType.WITHER)
-                .add(EntityType.WARDEN)
-                .add(EntityType.ELDER_GUARDIAN)
-        ;
         this.valueLookupBuilder(EntityTypeTags.FROG_FOOD).add(EntityType.PLAYER);
+        this.valueLookupBuilder(PooEntityTags.BOSSES)
+            .add(EntityType.ENDER_DRAGON)
+            .add(EntityType.WITHER)
+            .add(EntityType.WARDEN)
+            .add(EntityType.ELDER_GUARDIAN)
+        ;
     }
 }

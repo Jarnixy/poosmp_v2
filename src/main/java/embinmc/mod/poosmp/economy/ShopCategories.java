@@ -169,32 +169,6 @@ public interface ShopCategories {
                     .setVal(PooItems.RED_NETHER_BRICK, 0.04)
                     .setVal(Items.BOOK, BOOK)
                     .build();
-                // mob farms as income; sells for half unless a sell price is given
-                this.category(MOB_DROPS, "Mob Drops", Items.BLAZE_ROD)
-                    .setVal(Items.BLAZE_ROD, 2)
-                    .setVal(Items.BREEZE_ROD, 4)
-                    .setVal(Items.GHAST_TEAR, 10)
-                    .setVal(Items.PHANTOM_MEMBRANE, 4) // banker price
-                    .setVal(Items.RABBIT_FOOT, 2)
-                    .setVal(Items.ARMADILLO_SCUTE, 2)
-                    .setVal(Items.TURTLE_SCUTE, 6)
-                    .setVal(Items.NAUTILUS_SHELL, 10)
-                    .setVal(Items.PRISMARINE_SHARD, 0.2)
-                    .setVal(Items.PRISMARINE_CRYSTALS, 0.2)
-                    .setVal(Items.MAGMA_CREAM, 0.5)
-                    .setVal(Items.DRAGON_BREATH, 4)
-                    .setVal(Items.WITHER_SKELETON_SKULL, 100, 50)
-                    .build();
-                // one-off finds; high buy price so the shop doesn't become the cheap source
-                this.category(TREASURE, "Treasure", Items.HEART_OF_THE_SEA)
-                    .setVal(Items.HEART_OF_THE_SEA, 200)
-                    .setVal(Items.HEAVY_CORE, 2000, 500)
-                    .setVal(Items.ENCHANTED_GOLDEN_APPLE, 2000, 400)
-                    .setVal(Items.DRAGON_HEAD, 1000, 250)
-                    .setVal(Items.SNIFFER_EGG, 100, 20)
-                    .setVal(Items.GOAT_HORN, 40, 10)
-                    .setVal(ItemTags.DECORATED_POT_SHERDS, 20, 5)
-                    .build();
                 this.category(DYES, "Dyes & Colored Blocks", Items.RED_DYE)
                     .setVal(Items.WHITE_DYE,      DYE)
                     .setVal(Items.LIGHT_GRAY_DYE, DYE)
@@ -252,6 +226,32 @@ public interface ShopCategories {
                     .setVal(Items.TUFF_BRICKS, RARE_STONE)
                     .setVal(Items.RESIN_BRICKS, 0.4)
                     .setVal(Items.BOOKSHELF, (BOOK * 3) + (PLANKS * 6))
+                    .build();
+                // mob farms as income; sells for half unless a sell price is given
+                this.category(MOB_DROPS, "Mob Drops", Items.BLAZE_ROD)
+                    .setVal(Items.BLAZE_ROD, 2)
+                    .setVal(Items.BREEZE_ROD, 4)
+                    .setVal(Items.GHAST_TEAR, 10)
+                    .setVal(Items.PHANTOM_MEMBRANE, 4) // banker price
+                    .setVal(Items.RABBIT_FOOT, 2)
+                    .setVal(Items.ARMADILLO_SCUTE, 2)
+                    .setVal(Items.TURTLE_SCUTE, 6)
+                    .setVal(Items.NAUTILUS_SHELL, 10)
+                    .setVal(Items.PRISMARINE_SHARD, 0.2)
+                    .setVal(Items.PRISMARINE_CRYSTALS, 0.2)
+                    .setVal(Items.MAGMA_CREAM, 0.5)
+                    .setVal(Items.DRAGON_BREATH, 4)
+                    .setVal(Items.WITHER_SKELETON_SKULL, 100, 50)
+                    .build();
+                // one-off finds; high buy price so the shop doesn't become the cheap source
+                this.category(TREASURE, "Treasure", Items.HEART_OF_THE_SEA)
+                    .setVal(Items.HEART_OF_THE_SEA, 200)
+                    .setVal(Items.HEAVY_CORE, 2000, 500)
+                    .setVal(Items.ENCHANTED_GOLDEN_APPLE, 2000, 400)
+                    .setVal(Items.DRAGON_HEAD, 1000, 250)
+                    .setVal(Items.SNIFFER_EGG, 100, 20)
+                    .setVal(Items.GOAT_HORN, 40, 10)
+                    .setVal(ItemTags.DECORATED_POT_SHERDS, 20, 5)
                     .build();
             }
 

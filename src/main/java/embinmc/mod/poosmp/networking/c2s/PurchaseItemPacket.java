@@ -51,10 +51,10 @@ public record PurchaseItemPacket(int category, int item, byte amount) implements
         }
         Holder<ShopCategory> shopCategoryHolder = shopCategories.get(packet.category()).orElseThrow();
         Holder<Item> itemHolder = items.get(packet.item()).orElseThrow();
-        if (shopCategoryHolder.is(ShopCategories.BANK_NOTES)) { // hidden in ShopScreen; bills come from /withdraw
-            PooSMPMod.LOGGER.warn("Player {} tried to buy from the hidden bank notes category", context.player().getPlainTextName());
-            return;
-        }
+        //if (shopCategoryHolder.is(ShopCategories.BANK_NOTES)) { // hidden in ShopScreen; bills come from /withdraw
+        //    PooSMPMod.LOGGER.warn("Player {} tried to buy from the hidden bank notes category", context.player().getPlainTextName());
+        //    return;
+        //}
         int amount = Math.min(packet.amount(), itemHolder.value().getDefaultMaxStackSize()); // only charge for what we hand out
         PooSavedData savedData = PooSavedData.get(context.server());
         ItemValue itemValue = shopCategoryHolder.value().getItemValue(itemHolder);

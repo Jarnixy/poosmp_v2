@@ -182,26 +182,6 @@ public interface PooItems {
                     ).build())
                     .component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true)
     );
-    // cold: ~20 block jump (0.42 + 1.58 = 2.0 jump strength), no fall damage at all while held
-    Item BOOST_THERMOMETER_COLD = boostThermometer(PooItemKeys.BOOST_THERMOMETER_COLD, PooItemKeys.BOOST_THERMOMETER_HOT, PooItemKeys.BOOST_THERMOMETER_PORD, new Item.Properties()
-            .attributes(ItemAttributeModifiers.builder()
-                    .add(Attributes.JUMP_STRENGTH, new AttributeModifier(PooSMPMod.id("boost_thermometer_jump"), 1.58, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.HAND)
-                    .add(Attributes.FALL_DAMAGE_MULTIPLIER, new AttributeModifier(PooSMPMod.id("boost_thermometer_no_fall"), -1, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL), EquipmentSlotGroup.HAND)
-                    .build())
-    );
-    // hot: ~20 block dash jump (see LivingEntityMixin), no fall damage at all while held
-    Item BOOST_THERMOMETER_HOT = boostThermometer(PooItemKeys.BOOST_THERMOMETER_HOT, PooItemKeys.BOOST_THERMOMETER_COLD, PooItemKeys.BOOST_THERMOMETER_PORD, new Item.Properties()
-            .attributes(ItemAttributeModifiers.builder()
-                    .add(Attributes.FALL_DAMAGE_MULTIPLIER, new AttributeModifier(PooSMPMod.id("boost_thermometer_no_fall"), -1, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL), EquipmentSlotGroup.HAND)
-                    .build())
-    );
-    // pord (secret, sneak + right-click): cold's ~20 block jump and hot's dash at once, no fall damage
-    Item BOOST_THERMOMETER_PORD = boostThermometer(PooItemKeys.BOOST_THERMOMETER_PORD, PooItemKeys.BOOST_THERMOMETER_COLD, PooItemKeys.BOOST_THERMOMETER_COLD, new Item.Properties()
-            .attributes(ItemAttributeModifiers.builder()
-                    .add(Attributes.JUMP_STRENGTH, new AttributeModifier(PooSMPMod.id("boost_thermometer_jump"), 1.58, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.HAND)
-                    .add(Attributes.FALL_DAMAGE_MULTIPLIER, new AttributeModifier(PooSMPMod.id("boost_thermometer_no_fall"), -1, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL), EquipmentSlotGroup.HAND)
-                    .build())
-    );
     Item NULL_SHARD = register(PooItemKeys.NULL_SHARD, quickRarity(Rarity.EPIC));
     Item NULL_STICK = warpStick(PooItemKeys.NULL_STICK, PooSMPMod.MISSINGNO);
     Item JUMPSCARE_STICK = register(PooItemKeys.JUMPSCARE_STICK, quickComponent(PooComponents.JUMPSCARE_STICK).useCooldown(1f));
@@ -246,18 +226,6 @@ public interface PooItems {
     Item DISC_SKIBIDI_PENGUINMOD_SONG = requestedDisc(PooItemKeys.DISC_SKIBIDI_PENGUINMOD_SONG, PooSongs.SKIBIDI_PENGUINMOD_SONG, "Embin", false);
     Item DISC_HURT_SM64_SOUNDFONT = requestedDisc(PooItemKeys.DISC_HURT_SM64_SOUNDFONT, PooSongs.HURT_SM64_SOUNDFONT, "Embin", false);
     Item POOP_STAR_SWORD = sword(PooItemKeys.POOP_STAR_SWORD, PooToolMaterials.POOP_STAR, Rarity.RARE);
-    // 30 damage at 2.4 attacks/s (netherite: 8 at 1.6), +3 reach, full sweep damage, unbreakable
-    Item ABYSSAL_RIFTBLADE = register(PooItemKeys.ABYSSAL_RIFTBLADE, quickRarity(Rarity.EPIC)
-            .sword(PooToolMaterials.POOP_STAR, 3f, -1.6f)
-            .attributes(ItemAttributeModifiers.builder()
-                    .add(Attributes.ATTACK_DAMAGE, new AttributeModifier(Item.BASE_ATTACK_DAMAGE_ID, 29, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
-                    .add(Attributes.ATTACK_SPEED, new AttributeModifier(Item.BASE_ATTACK_SPEED_ID, -1.6, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
-                    .add(Attributes.ENTITY_INTERACTION_RANGE, new AttributeModifier(PooSMPMod.id("abyssal_riftblade_reach"), 3, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
-                    .add(Attributes.SWEEPING_DAMAGE_RATIO, new AttributeModifier(PooSMPMod.id("abyssal_riftblade_sweep"), 1, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
-                    .build())
-            .component(DataComponents.UNBREAKABLE, Unit.INSTANCE)
-            .fireResistant()
-    );
     Item POOP_STAR_SHOVEL = shovel(PooItemKeys.POOP_STAR_SHOVEL, PooToolMaterials.POOP_STAR, Rarity.RARE);
     Item POOP_STAR_PICKAXE = pickaxe(PooItemKeys.POOP_STAR_PICKAXE, PooToolMaterials.POOP_STAR, Rarity.RARE);
     Item POOP_STAR_AXE = axe(PooItemKeys.POOP_STAR_AXE, PooToolMaterials.POOP_STAR, Rarity.RARE, 6f, -3f);
@@ -273,6 +241,38 @@ public interface PooItems {
     Item DARK_MATTER_POO_BLOCK = registerBlock(PooItemKeys.DARK_MATTER_POO_BLOCK, PooBlocks.DARK_MATTER_POO_BLOCK, quickRarity(Rarity.RARE));
     Item FLAMING_POO_BALL = register(PooItemKeys.FLAMING_POO_BALL, FlamingPooBallItem::new, new Item.Properties());
     Item MAX_STIRNER = register(PooItemKeys.MAX_STIRNER, p -> new SoundItem(p, PooSoundEvents.NO), quickRarity(Rarity.EPIC).useCooldown(18f));
+    // cold: ~20 block jump (0.42 + 1.58 = 2.0 jump strength), no fall damage at all while held
+    Item BOOST_THERMOMETER_COLD = boostThermometer(PooItemKeys.BOOST_THERMOMETER_COLD, PooItemKeys.BOOST_THERMOMETER_HOT, PooItemKeys.BOOST_THERMOMETER_PORD, new Item.Properties()
+        .attributes(ItemAttributeModifiers.builder()
+            .add(Attributes.JUMP_STRENGTH, new AttributeModifier(PooSMPMod.id("boost_thermometer_jump"), 1.58, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.HAND)
+            .add(Attributes.FALL_DAMAGE_MULTIPLIER, new AttributeModifier(PooSMPMod.id("boost_thermometer_no_fall"), -1, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL), EquipmentSlotGroup.HAND)
+            .build())
+    );
+    // hot: ~20 block dash jump (see LivingEntityMixin), no fall damage at all while held
+    Item BOOST_THERMOMETER_HOT = boostThermometer(PooItemKeys.BOOST_THERMOMETER_HOT, PooItemKeys.BOOST_THERMOMETER_COLD, PooItemKeys.BOOST_THERMOMETER_PORD, new Item.Properties()
+        .attributes(ItemAttributeModifiers.builder()
+            .add(Attributes.FALL_DAMAGE_MULTIPLIER, new AttributeModifier(PooSMPMod.id("boost_thermometer_no_fall"), -1, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL), EquipmentSlotGroup.HAND)
+            .build())
+    );
+    // pord (secret, sneak + right-click): cold's ~20 block jump and hot's dash at once, no fall damage
+    Item BOOST_THERMOMETER_PORD = boostThermometer(PooItemKeys.BOOST_THERMOMETER_PORD, PooItemKeys.BOOST_THERMOMETER_COLD, PooItemKeys.BOOST_THERMOMETER_COLD, new Item.Properties()
+        .attributes(ItemAttributeModifiers.builder()
+            .add(Attributes.JUMP_STRENGTH, new AttributeModifier(PooSMPMod.id("boost_thermometer_jump"), 1.58, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.HAND)
+            .add(Attributes.FALL_DAMAGE_MULTIPLIER, new AttributeModifier(PooSMPMod.id("boost_thermometer_no_fall"), -1, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL), EquipmentSlotGroup.HAND)
+            .build())
+    );
+    // 16 damage at 2.4 attacks/s (netherite: 8 at 1.6), +3 reach, full sweep damage
+    Item ABYSSAL_RIFTBLADE = register(PooItemKeys.ABYSSAL_RIFTBLADE, quickRarity(Rarity.EPIC)
+        .sword(PooToolMaterials.POOP_STAR, 3f, -1.6f)
+        .attributes(ItemAttributeModifiers.builder()
+            .add(Attributes.ATTACK_DAMAGE, new AttributeModifier(Item.BASE_ATTACK_DAMAGE_ID, 15, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
+            .add(Attributes.ATTACK_SPEED, new AttributeModifier(Item.BASE_ATTACK_SPEED_ID, -1.6, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
+            .add(Attributes.ENTITY_INTERACTION_RANGE, new AttributeModifier(PooSMPMod.id("abyssal_riftblade_reach"), 3, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
+            .add(Attributes.SWEEPING_DAMAGE_RATIO, new AttributeModifier(PooSMPMod.id("abyssal_riftblade_sweep"), 1, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
+            .build())
+        .durability(16384)
+        .fireResistant()
+    );
 
     private static Item warpStick(ResourceKey<Item> key, ResourceKey<Level> dimension) {
         MobEffectInstance effect = new MobEffectInstance(DimensionWarperComponent.DEFAULT_EFFECT);

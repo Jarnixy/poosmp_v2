@@ -138,14 +138,6 @@ public class PooSMPModelProvider extends FabricModelProvider {
         gen.generateFlatItem(PooItems.SCREW, ModelTemplates.FLAT_ITEM);
         gen.generateFlatItem(PooItems.GLASS_SHARD, ModelTemplates.FLAT_ITEM);
         gen.generateFlatItem(PooItems.MAGIC_DEVICE, ModelTemplates.FLAT_ITEM);
-        // 3D model (resources/.../abyssal_riftblade_in_hand.json) when held, flat sprite in GUI/ground/item frames, like the vanilla trident
-        gen.itemModelOutput.accept(PooItems.ABYSSAL_RIFTBLADE, ItemModelGenerators.createFlatModelDispatch(
-                ItemModelUtils.plainModel(gen.createFlatItemModel(PooItems.ABYSSAL_RIFTBLADE, ModelTemplates.FLAT_ITEM)),
-                ItemModelUtils.plainModel(ModelLocationUtils.getModelLocation(PooItems.ABYSSAL_RIFTBLADE, "_in_hand"))
-        ));
-        gen.generateFlatItem(PooItems.BOOST_THERMOMETER_COLD, ModelTemplates.FLAT_ITEM);
-        gen.generateFlatItem(PooItems.BOOST_THERMOMETER_HOT, ModelTemplates.FLAT_ITEM);
-        gen.generateFlatItem(PooItems.BOOST_THERMOMETER_PORD, ModelTemplates.FLAT_ITEM);
         gen.generateFlatItem(PooItems.NULL_SHARD, ModelTemplates.FLAT_ITEM);
         gen.generateFlatItem(PooItems.ITEM_FORCING_BACKPACK_UPGRADE, ModelTemplates.FLAT_ITEM);
         gen.generateFlatItem(PooItems.CHEQUE, ModelTemplates.FLAT_ITEM);
@@ -157,6 +149,14 @@ public class PooSMPModelProvider extends FabricModelProvider {
         gen.itemModelOutput.accept(PooItems.FLAMING_POO_BALL, ItemModelUtils.plainModel(ModelLocationUtils.getModelLocation(PooItems.FLAMING_POO_BALL)));
         PooHammers.ALL.forEach(hammer -> gen.generateFlatItem(hammer, ModelTemplates.FLAT_HANDHELD_ITEM));
         gen.generateFlatItem(PooItems.MAX_STIRNER, ModelTemplates.FLAT_ITEM);
+        // 3D model (resources/.../abyssal_riftblade_in_hand.json) when held, flat sprite in GUI/ground/item frames, like the vanilla trident
+        gen.itemModelOutput.accept(PooItems.ABYSSAL_RIFTBLADE, ItemModelGenerators.createFlatModelDispatch(
+            ItemModelUtils.plainModel(gen.createFlatItemModel(PooItems.ABYSSAL_RIFTBLADE, ModelTemplates.FLAT_ITEM)),
+            ItemModelUtils.plainModel(ModelLocationUtils.getModelLocation(PooItems.ABYSSAL_RIFTBLADE, "_in_hand"))
+        ));
+        gen.generateFlatItem(PooItems.BOOST_THERMOMETER_COLD, ModelTemplates.FLAT_ITEM);
+        gen.generateFlatItem(PooItems.BOOST_THERMOMETER_HOT, ModelTemplates.FLAT_ITEM);
+        gen.generateFlatItem(PooItems.BOOST_THERMOMETER_PORD, ModelTemplates.FLAT_ITEM);
     }
 
     private void generateTrimmedTools(@NonNull ItemModelGenerators gen) {

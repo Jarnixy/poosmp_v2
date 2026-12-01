@@ -204,28 +204,27 @@ public class PooSMPRegistriesProvider extends FabricDynamicRegistryProvider {
                         .withEffect(EnchantmentEffectComponents.TICK, new ApplyMobEffect(HolderSet.direct(MobEffects.NAUSEA),
                                 LevelBasedValue.constant(10), LevelBasedValue.constant(10), LevelBasedValue.constant(0), LevelBasedValue.constant(0))));
         registerCustomNameEnchantment(context, PooEnchantments.MELEE_PROTECTION,
-                Component.literal("Melee Protection").withColor(0xFF6600),
-                Enchantment.enchantment(
-                                Enchantment.definition(
-                                        items.getOrThrow(ItemTags.ARMOR_ENCHANTABLE),
-                                        2, // weight
-                                        4, // max level
-                                        Enchantment.dynamicCost(5, 8), // min cost
-                                        Enchantment.dynamicCost(13, 8), // max cost
-                                        4, // anvil cost
-                                        EquipmentSlotGroup.ARMOR
-                                )
-                        )
-                        .exclusiveWith(enchantments.getOrThrow(EnchantmentTags.ARMOR_EXCLUSIVE))
-                        .withEffect(
-                                EnchantmentEffectComponents.DAMAGE_PROTECTION,
-                                new AddValue(LevelBasedValue.perLevel(2.0F)),
-                                DamageSourceCondition.hasDamageSource(
-                                        DamageSourcePredicate.Builder.damageType()
-                                                .tag(TagPredicate.is(PooDamageTypes.Tags.IS_MELEE))
-                                                .tag(TagPredicate.isNot(DamageTypeTags.BYPASSES_INVULNERABILITY))
-                                )
-                        )
+            Component.literal("Melee Protection").withColor(0xFF6600),
+            Enchantment.enchantment(
+                Enchantment.definition(
+                    items.getOrThrow(ItemTags.ARMOR_ENCHANTABLE),
+                    2, // weight
+                    4, // max level
+                    Enchantment.dynamicCost(5, 8), // min cost
+                    Enchantment.dynamicCost(13, 8), // max cost
+                    4, // anvil cost
+                    EquipmentSlotGroup.ARMOR
+                ))
+                .exclusiveWith(enchantments.getOrThrow(EnchantmentTags.ARMOR_EXCLUSIVE))
+                .withEffect(
+                    EnchantmentEffectComponents.DAMAGE_PROTECTION,
+                    new AddValue(LevelBasedValue.perLevel(2.0F)),
+                    DamageSourceCondition.hasDamageSource(
+                        DamageSourcePredicate.Builder.damageType()
+                            .tag(TagPredicate.is(PooDamageTypes.Tags.IS_MELEE))
+                            .tag(TagPredicate.isNot(DamageTypeTags.BYPASSES_INVULNERABILITY))
+                    )
+                )
         );
     }
 
