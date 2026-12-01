@@ -1,5 +1,6 @@
 package embinmc.mod.poosmp.entity;
 
+import embinmc.mod.poosmp.block.PooBlockTags;
 import embinmc.mod.poosmp.item.PooItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.UUIDUtil;
@@ -113,7 +114,7 @@ public class FlamingPooBallEntity extends Entity implements ItemSupplier {
         for (BlockPos pos : path) {
             BlockState state = level.getBlockState(pos);
             if (state.isAir() || state.getBlock() instanceof LiquidBlock) continue;
-            if (state.getDestroySpeed(level, pos) < 0) return false;
+            if (state.getDestroySpeed(level, pos) < 0 || state.is(PooBlockTags.FLAMING_POO_BALL_IMMUNE)) return false;
             level.destroyBlock(pos, true, this);
         }
         return true;

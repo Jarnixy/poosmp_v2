@@ -75,5 +75,18 @@ public class PooSMPBlockTagProvider extends FabricTagProvider.BlockTagProvider {
         this.builder(PooBlockTags.INCORRECT_FOR_RED_POO_TOOLS);
         this.builder(PooBlockTags.INCORRECT_FOR_POOP_STAR_TOOLS);
         this.builder(BlockTags.ENDERMAN_HOLDABLE).setReplace(true);
+        this.valueLookupBuilder(PooBlockTags.FLAMING_POO_BALL_IMMUNE).setReplace(false)
+            .add(Blocks.IRON_DOOR)
+            .add(PooBlocks.RED_POO_BLOCK)
+            .add(PooBlocks.DARK_MATTER_POO_BLOCK)
+            .add(Blocks.REINFORCED_DEEPSLATE)
+            .add(Blocks.DRAGON_EGG)
+            .add(Blocks.VAULT)
+            .add(Blocks.HEAVY_CORE)
+            .add(Blocks.SPAWNER)
+            .add(Blocks.TRIAL_SPAWNER)
+            .add(PooBlocks.MISSINGNO_BLOCK)
+            .add(Blocks.NETHERITE_BLOCK)
+        ;
     }
 }
