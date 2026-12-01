@@ -175,6 +175,25 @@ public class PooSMPRecipeProvider extends FabricRecipeProvider {
                         .define('#', PooItems.GEAR)
                         .unlockedBy(getHasName(PooItems.GEAR), this.has(PooItems.GEAR))
                         .save(this.output);
+                this.shapedSpecial(RecipeCategory.COMBAT, PooItems.ABYSSAL_RIFTBLADE)
+                        .pattern(" a ")
+                        .pattern("cbc")
+                        .pattern(" b ")
+                        .define('a', PooItems.POOP_STAR_CORE)
+                        .define('b', PooItems.WARP_STICK)
+                        .define('c', PooItems.RED_POO_BLOCK)
+                        .unlockedBy(getHasName(PooItems.POOP_STAR_CORE), this.has(PooItems.POOP_STAR_CORE))
+                        .save(this.output);
+                this.shapedSpecial(RecipeCategory.TOOLS, PooItems.BOOST_THERMOMETER_COLD)
+                        .pattern("aba")
+                        .pattern("cac")
+                        .pattern("ada")
+                        .define('a', Items.BLUE_ICE)
+                        .define('b', Items.FLINT_AND_STEEL)
+                        .define('c', Items.WATER_BUCKET)
+                        .define('d', Items.OBSIDIAN)
+                        .unlockedBy(getHasName(Items.BLUE_ICE), this.has(Items.BLUE_ICE))
+                        .save(this.output);
                 this.simpleCornerless(RecipeCategory.BUILDING_BLOCKS, PooItems.MISSINGNO_BLOCK, 16, Items.STONE, PooItems.DIAMOND_SHARD);
                 this.shapedSpecial(RecipeCategory.MISC, Items.NETHERITE_UPGRADE_SMITHING_TEMPLATE)
                         .pattern("#2#")

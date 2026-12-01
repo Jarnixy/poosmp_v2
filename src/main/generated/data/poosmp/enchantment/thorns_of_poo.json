@@ -1,0 +1,74 @@
+{
+  "anvil_cost": 4,
+  "description": "Thorns of Poo",
+  "effects": {
+    "minecraft:post_attack": [
+      {
+        "affected": "attacker",
+        "effect": {
+          "type": "minecraft:all_of",
+          "effects": [
+            {
+              "type": "minecraft:apply_mob_effect",
+              "max_amplifier": 0.0,
+              "max_duration": {
+                "type": "minecraft:linear",
+                "base": 5.0,
+                "per_level_above_first": 5.0
+              },
+              "min_amplifier": 0.0,
+              "min_duration": {
+                "type": "minecraft:linear",
+                "base": 5.0,
+                "per_level_above_first": 5.0
+              },
+              "to_apply": "minecraft:nausea"
+            },
+            {
+              "type": "minecraft:apply_mob_effect",
+              "max_amplifier": 0.0,
+              "max_duration": {
+                "type": "minecraft:linear",
+                "base": 2.0,
+                "per_level_above_first": 2.0
+              },
+              "min_amplifier": 0.0,
+              "min_duration": {
+                "type": "minecraft:linear",
+                "base": 2.0,
+                "per_level_above_first": 2.0
+              },
+              "to_apply": "minecraft:poison"
+            }
+          ]
+        },
+        "enchanted": "victim",
+        "requirements": {
+          "chance": {
+            "type": "minecraft:enchantment_level",
+            "amount": {
+              "type": "minecraft:linear",
+              "base": 0.3,
+              "per_level_above_first": 0.3
+            }
+          },
+          "condition": "minecraft:random_chance"
+        }
+      }
+    ]
+  },
+  "max_cost": {
+    "base": 60,
+    "per_level_above_first": 20
+  },
+  "max_level": 3,
+  "min_cost": {
+    "base": 10,
+    "per_level_above_first": 20
+  },
+  "slots": [
+    "armor"
+  ],
+  "supported_items": "#minecraft:enchantable/armor",
+  "weight": 2
+}

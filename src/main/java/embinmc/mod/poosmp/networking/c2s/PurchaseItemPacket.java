@@ -2,6 +2,7 @@ package embinmc.mod.poosmp.networking.c2s;
 
 import embinmc.mod.poosmp.PooSMPMod;
 import embinmc.mod.poosmp.economy.ItemValue;
+import embinmc.mod.poosmp.economy.ShopCategories;
 import embinmc.mod.poosmp.economy.ShopCategory;
 import embinmc.mod.poosmp.misc.PooRegistries;
 import embinmc.mod.poosmp.misc.PooSavedData;
@@ -50,21 +51,26 @@ public record PurchaseItemPacket(int category, int item, byte amount) implements
         }
         Holder<ShopCategory> shopCategoryHolder = shopCategories.get(packet.category()).orElseThrow();
         Holder<Item> itemHolder = items.get(packet.item()).orElseThrow();
+        if (shopCategoryHolder.is(ShopCategories.BANK_NOTES)) { // hidden in ShopScreen; bills come from /withdraw
+            PooSMPMod.LOGGER.warn("Player {} tried to buy from the hidden bank notes category", context.player().getPlainTextName());
+            return;
+        }
+        int amount = Math.min(packet.amount(), itemHolder.value().getDefaultMaxStackSize()); // only charge for what we hand out
         PooSavedData savedData = PooSavedData.get(context.server());
         ItemValue itemValue = shopCategoryHolder.value().getItemValue(itemHolder);
         if (itemValue == null) {
             PooSMPMod.LOGGER.warn("Player {} cannot buy {} from {}", context.player().getPlainTextName(), itemHolder.getRegisteredName(), shopCategoryHolder.getRegisteredName());
             return;
         }
-        double finalPrice = itemValue.price() * packet.amount();
+        double finalPrice = itemValue.price() * amount;
         if (savedData.getBalance(context.player()) < finalPrice) {
             PooSMPMod.LOGGER.warn("Player {} tried to buy {} from {}, but they cannot afford it", context.player().getPlainTextName(), itemHolder.getRegisteredName(), shopCategoryHolder.getRegisteredName());
             return;
         }
         savedData.addBalance(context.player(), -finalPrice);
         ServerPlayer player = context.player();
-        ItemEntity itemEntity = new ItemEntity(player.level(), player.getX(), player.getY(), player.getZ(), new ItemStack(itemHolder, Math.clamp(packet.amount(), 1, itemHolder.value().getDefaultMaxStackSize())));
+        ItemEntity itemEntity = new ItemEntity(player.level(), player.getX(), player.getY(), player.getZ(), new ItemStack(itemHolder, amount));
         player.level().addFreshEntity(itemEntity);
-        PooSMPMod.LOGGER.info("Player {} purchased {} {}", context.player().getPlainTextName(), packet.amount(), itemHolder.getRegisteredName());
+        PooSMPMod.LOGGER.info("Player {} purchased {} {}", context.player().getPlainTextName(), amount, itemHolder.getRegisteredName());
     }
 }

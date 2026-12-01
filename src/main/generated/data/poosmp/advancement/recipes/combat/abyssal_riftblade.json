@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_poop_star_core": {
+      "conditions": {
+        "items": [
+          {
+            "items": "poosmp:poop_star_core"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "poosmp:abyssal_riftblade"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_poop_star_core"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "poosmp:abyssal_riftblade"
+    ]
+  }
+}
