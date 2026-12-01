@@ -151,7 +151,6 @@ public interface ShopCategories {
                     .setVal(Items.NETHER_WART, 0.1)
                     .setVal(Items.SWEET_BERRIES, 0.04)
                     .setVal(Items.EGG, 0.04)
-                    .setVal(Items.CHORUS_FRUIT, 0.1)
                     .setVal(Items.HONEY_BOTTLE, 0.5)
                     .setVal(Items.AMETHYST_SHARD, 0.2)
                     .setVal(Items.OBSIDIAN, 1)
@@ -185,7 +184,6 @@ public interface ShopCategories {
                     .setVal(Items.MAGMA_CREAM, 0.5)
                     .setVal(Items.DRAGON_BREATH, 4)
                     .setVal(Items.WITHER_SKELETON_SKULL, 100, 50)
-                    .setVal(Items.TOTEM_OF_UNDYING, 300, 50)
                     .build();
                 // one-off finds; high buy price so the shop doesn't become the cheap source
                 this.category(TREASURE, "Treasure", Items.HEART_OF_THE_SEA)
