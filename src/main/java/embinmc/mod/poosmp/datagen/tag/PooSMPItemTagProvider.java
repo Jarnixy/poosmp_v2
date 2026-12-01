@@ -46,6 +46,12 @@ public class PooSMPItemTagProvider extends FabricTagProvider.ItemTagProvider {
         this.builder(ItemTags.PICKAXES).setReplace(false)
             .add(PooItemKeys.RED_POO_PICKAXE)
             .add(PooItemKeys.POOP_STAR_PICKAXE)
+            .add(PooItemKeys.RED_POO_HAMMER)
+            .add(PooItemKeys.RED_POO_IMPACT_HAMMER)
+            .add(PooItemKeys.RED_POO_REINFORCED_HAMMER)
+            .add(PooItemKeys.RED_POO_REINFORCED_IMPACT_HAMMER)
+            .add(PooItemKeys.RED_POO_DESTRUCTOR_HAMMER)
+            .add(PooItemKeys.DARK_MATTER_POO_HAMMER)
         ;
         this.builder(ItemTags.AXES).setReplace(false)
             .add(PooItemKeys.RED_POO_AXE)
