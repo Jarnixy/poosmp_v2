@@ -7,6 +7,8 @@
   "poosmp.biome_stick.crouch_tip": "Hold %s while using to configure!",
   "poosmp.mob_stick.entity": "Entity: %s",
   "poosmp.poo_tip": "POO TIP: %s",
+  "subtitles.poosmp.sus": "Annoyance",
+  "subtitles.poosmp.annoyance.ooblep": "Ooblep annoyance",
   "subtitles.poosmp.item.no": "No.",
   "death.attack.poosmp.suicide": "%s killed themselves #LMAO",
   "death.attack.poosmp.suicide.player": "%s killed themselves and forever changed the trajectory of %s's life",
