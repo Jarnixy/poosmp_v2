@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "poosmp:dark_matter_poo_block"
+  ],
+  "result": {
+    "count": 9,
+    "id": "poosmp:dark_matter_poo_ingot"
+  }
+}

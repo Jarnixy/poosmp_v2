@@ -123,4 +123,15 @@ public interface PooItemKeys {
     ResourceKey<Item> POOP_STAR =                    create("poop_star");
     ResourceKey<Item> POOP_STAR_CORE =               create("poop_star_core");
     ResourceKey<Item> POOP_STAR_UPGRADE_TEMPLATE =   create("poop_star_upgrade_smithing_template");
+
+    ResourceKey<Item> DARK_MATTER_POO_INGOT =            create("dark_matter_poo_ingot");
+    ResourceKey<Item> DARK_MATTER_POO_BLOCK =            create(PooBlockKeys.DARK_MATTER_POO_BLOCK);
+    ResourceKey<Item> FLAMING_POO_BALL =                 create("flaming_poo_ball");
+    ResourceKey<Item> MAX_STIRNER =                      create("max_stirner");
+    ResourceKey<Item> RED_POO_HAMMER =                   create("red_poo_hammer");
+    ResourceKey<Item> RED_POO_IMPACT_HAMMER =            create("red_poo_impact_hammer");
+    ResourceKey<Item> RED_POO_REINFORCED_HAMMER =        create("red_poo_reinforced_hammer");
+    ResourceKey<Item> RED_POO_REINFORCED_IMPACT_HAMMER = create("red_poo_reinforced_impact_hammer");
+    ResourceKey<Item> RED_POO_DESTRUCTOR_HAMMER =        create("red_poo_destructor_hammer");
+    ResourceKey<Item> DARK_MATTER_POO_HAMMER =           create("dark_matter_poo_hammer");
 }

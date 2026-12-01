@@ -8,6 +8,7 @@ public interface Upgrades {
     ResourceKey<Upgrade> HEALTH_INCREASE = create("health_increase");
     ResourceKey<Upgrade> BLOCK_REACH_INCREASE = create("block_reach_increase");
     ResourceKey<Upgrade> ENTITY_REACH_INCREASE = create("entity_reach_increase");
+    ResourceKey<Upgrade> PROTECTION = create("protection");
     ResourceKey<Upgrade> FIRE_RESISTANCE = create("fire_resistance");
     ResourceKey<Upgrade> RESISTANCE_2 = create("resistance_2");
     ResourceKey<Upgrade> MINING_SPEED_INCREASE = create("mining_speed_increase");

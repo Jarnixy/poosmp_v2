@@ -4,6 +4,7 @@ import embinmc.mod.poosmp.PooSMPMod;
 import embinmc.mod.poosmp.block.PooBlocks;
 import embinmc.mod.poosmp.item.component.*;
 import embinmc.mod.poosmp.misc.PooSongs;
+import embinmc.mod.poosmp.misc.PooSoundEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponentType;
@@ -222,6 +223,10 @@ public interface PooItems {
     Item POOP_STAR = register(PooItemKeys.POOP_STAR, quickRarity(Rarity.RARE));
     Item POOP_STAR_CORE = register(PooItemKeys.POOP_STAR_CORE, quickRarity(Rarity.RARE));
     Item POOP_STAR_UPGRADE_TEMPLATE = register(PooItemKeys.POOP_STAR_UPGRADE_TEMPLATE, quickRarity(Rarity.RARE));
+    Item DARK_MATTER_POO_INGOT = register(PooItemKeys.DARK_MATTER_POO_INGOT, quickRarity(Rarity.RARE));
+    Item DARK_MATTER_POO_BLOCK = registerBlock(PooItemKeys.DARK_MATTER_POO_BLOCK, PooBlocks.DARK_MATTER_POO_BLOCK, quickRarity(Rarity.RARE));
+    Item FLAMING_POO_BALL = register(PooItemKeys.FLAMING_POO_BALL, FlamingPooBallItem::new, new Item.Properties());
+    Item MAX_STIRNER = register(PooItemKeys.MAX_STIRNER, p -> new SoundItem(p, PooSoundEvents.NO), quickRarity(Rarity.EPIC).useCooldown(18f));
 
     private static Item warpStick(ResourceKey<Item> key, ResourceKey<Level> dimension) {
         MobEffectInstance effect = new MobEffectInstance(DimensionWarperComponent.DEFAULT_EFFECT);

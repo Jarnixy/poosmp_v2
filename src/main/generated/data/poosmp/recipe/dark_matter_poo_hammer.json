@@ -1,0 +1,25 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "justhammers"
+      ]
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "#": "poosmp:dark_matter_poo_block",
+    "3": "poosmp:red_poo_destructor_hammer"
+  },
+  "pattern": [
+    "###",
+    "#3#",
+    "###"
+  ],
+  "result": {
+    "count": 1,
+    "id": "poosmp:dark_matter_poo_hammer"
+  }
+}

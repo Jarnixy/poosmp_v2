@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "poosmp:red_poo_ingot",
+    "minecraft:flint_and_steel"
+  ],
+  "result": {
+    "count": 8,
+    "id": "poosmp:flaming_poo_ball"
+  }
+}

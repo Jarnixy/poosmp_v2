@@ -6,6 +6,7 @@
     "minecraft:brick": 0.1,
     "minecraft:echo_shard": 64.0,
     "minecraft:ender_eye": 32.0,
+    "minecraft:ender_pearl": 20.0,
     "minecraft:nether_brick": 0.02,
     "minecraft:ominous_trial_key": {
       "price": 200.0,

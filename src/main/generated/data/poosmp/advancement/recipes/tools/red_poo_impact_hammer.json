@@ -1,0 +1,40 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "justhammers"
+      ]
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_red_poo_ingot": {
+      "conditions": {
+        "items": [
+          {
+            "items": "poosmp:red_poo_ingot"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "poosmp:red_poo_impact_hammer"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_red_poo_ingot"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "poosmp:red_poo_impact_hammer"
+    ]
+  }
+}

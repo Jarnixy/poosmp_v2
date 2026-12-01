@@ -58,6 +58,12 @@ public class UpgradeProvider extends PooCodecDataProvider<Upgrade> {
                 .setIcon(Items.STONE)
                 .setPrice(1200D)
                 .build();
+        this.attributeUpgrade(Upgrades.PROTECTION)
+                .addAttribute(Attributes.ARMOR, 1, AttributeModifier.Operation.ADD_VALUE)
+                .setMaxPurchases(10)
+                .setIcon(Items.IRON_CHESTPLATE)
+                .setPrice(2000D)
+                .build();
         this.statusEffectUpgrade(Upgrades.FIRE_RESISTANCE)
                 .setEffect(MobEffects.FIRE_RESISTANCE, 0)
                 .setIcon(Items.MAGMA_BLOCK)
