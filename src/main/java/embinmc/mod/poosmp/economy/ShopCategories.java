@@ -144,7 +144,7 @@ public interface ShopCategories {
                     .setVal(PooItems.ANNOYANCE_SUS, 0.5)
                     .setVal(Items.TRIAL_KEY, 50, 40)
                     .setVal(Items.OMINOUS_TRIAL_KEY, 200, 180)
-                    .setVal(Items.ENDER_PEARL, 20)
+                    .setVal(Items.ENDER_PEARL, 8)
                     .setVal(Items.ENDER_EYE, 32)
                     .setVal(Items.ECHO_SHARD, 64)
                     .setVal(Items.RESIN_BRICK, 0.10)
