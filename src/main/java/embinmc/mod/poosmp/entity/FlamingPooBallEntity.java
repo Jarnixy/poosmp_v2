@@ -17,6 +17,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.AABB;
+import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 import net.minecraft.world.phys.Vec3;
 
@@ -45,7 +46,7 @@ public class FlamingPooBallEntity extends Entity implements ItemSupplier {
     }
 
     @Override
-    protected void defineSynchedData(SynchedEntityData.Builder builder) {}
+    protected void defineSynchedData(SynchedEntityData.@NonNull Builder builder) {}
 
     @Override
     public boolean isOnFire() {
@@ -53,12 +54,12 @@ public class FlamingPooBallEntity extends Entity implements ItemSupplier {
     }
 
     @Override
-    public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
+    public boolean hurtServer(@NonNull ServerLevel level, @NonNull DamageSource source, float amount) {
         return false;
     }
 
     @Override
-    public ItemStack getItem() {
+    public @NonNull ItemStack getItem() {
         return this.displayStack;
     }
 
