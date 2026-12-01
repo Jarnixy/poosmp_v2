@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "a": "minecraft:blue_ice",
+    "b": "minecraft:flint_and_steel",
+    "c": "minecraft:water_bucket",
+    "d": "minecraft:obsidian"
+  },
+  "pattern": [
+    "aba",
+    "cac",
+    "ada"
+  ],
+  "result": {
+    "count": 1,
+    "id": "poosmp:boost_thermometer_cold"
+  }
+}

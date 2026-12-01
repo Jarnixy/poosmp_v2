@@ -138,6 +138,9 @@ public class PooSMPModelProvider extends FabricModelProvider {
         gen.generateFlatItem(PooItems.SCREW, ModelTemplates.FLAT_ITEM);
         gen.generateFlatItem(PooItems.GLASS_SHARD, ModelTemplates.FLAT_ITEM);
         gen.generateFlatItem(PooItems.MAGIC_DEVICE, ModelTemplates.FLAT_ITEM);
+        gen.generateFlatItem(PooItems.ABYSSAL_RIFTBLADE, ModelTemplates.FLAT_HANDHELD_ITEM);
+        gen.generateFlatItem(PooItems.BOOST_THERMOMETER_COLD, ModelTemplates.FLAT_ITEM);
+        gen.generateFlatItem(PooItems.BOOST_THERMOMETER_HOT, ModelTemplates.FLAT_ITEM);
         gen.generateFlatItem(PooItems.NULL_SHARD, ModelTemplates.FLAT_ITEM);
         gen.generateFlatItem(PooItems.ITEM_FORCING_BACKPACK_UPGRADE, ModelTemplates.FLAT_ITEM);
         gen.generateFlatItem(PooItems.CHEQUE, ModelTemplates.FLAT_ITEM);

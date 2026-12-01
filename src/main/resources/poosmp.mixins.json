@@ -9,6 +9,7 @@
     "ServerMixin",
     "ItemMixin",
     "ItemStackMixin",
+    "LivingEntityMixin",
     "PlayerListMixin",
     "ResultSlotMixin",
     "TradeMixin",

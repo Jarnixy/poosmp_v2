@@ -14,11 +14,14 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.Unit;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.component.Consumable;
@@ -55,6 +58,16 @@ public interface PooItems {
 
     private static Item registerBlock(ResourceKey<Item> key, Block block, Item.Properties properties) {
         return registerBlock(key, block, properties, key.identifier());
+    }
+
+    // right-click swaps cold <-> hot, keeping components (name, enchants)
+    private static Item boostThermometer(ResourceKey<Item> key, ResourceKey<Item> swapTo, Item.Properties properties) {
+        return register(key, p -> new Item(p) {
+            @Override
+            public InteractionResult use(Level level, Player player, InteractionHand hand) {
+                return InteractionResult.SUCCESS.heldItemTransformedTo(player.getItemInHand(hand).transmuteCopy(BuiltInRegistries.ITEM.getValue(swapTo)));
+            }
+        }, properties.rarity(Rarity.EPIC).stacksTo(1));
     }
 
     private static Item register(ResourceKey<Item> key, Item.Properties properties) {
@@ -168,6 +181,15 @@ public interface PooItems {
                     ).build())
                     .component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true)
     );
+    // cold: ~20 block jump (0.42 + 1.58 = 2.0 jump strength), no fall damage from it
+    Item BOOST_THERMOMETER_COLD = boostThermometer(PooItemKeys.BOOST_THERMOMETER_COLD, PooItemKeys.BOOST_THERMOMETER_HOT, new Item.Properties()
+            .attributes(ItemAttributeModifiers.builder()
+                    .add(Attributes.JUMP_STRENGTH, new AttributeModifier(PooSMPMod.id("boost_thermometer_jump"), 1.58, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.HAND)
+                    .add(Attributes.SAFE_FALL_DISTANCE, new AttributeModifier(PooSMPMod.id("boost_thermometer_fall"), 20, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.HAND)
+                    .build())
+    );
+    // hot: ~20 block dash jump, see LivingEntityMixin
+    Item BOOST_THERMOMETER_HOT = boostThermometer(PooItemKeys.BOOST_THERMOMETER_HOT, PooItemKeys.BOOST_THERMOMETER_COLD, new Item.Properties());
     Item NULL_SHARD = register(PooItemKeys.NULL_SHARD, quickRarity(Rarity.EPIC));
     Item NULL_STICK = warpStick(PooItemKeys.NULL_STICK, PooSMPMod.MISSINGNO);
     Item JUMPSCARE_STICK = register(PooItemKeys.JUMPSCARE_STICK, quickComponent(PooComponents.JUMPSCARE_STICK).useCooldown(1f));
@@ -212,6 +234,18 @@ public interface PooItems {
     Item DISC_SKIBIDI_PENGUINMOD_SONG = requestedDisc(PooItemKeys.DISC_SKIBIDI_PENGUINMOD_SONG, PooSongs.SKIBIDI_PENGUINMOD_SONG, "Embin", false);
     Item DISC_HURT_SM64_SOUNDFONT = requestedDisc(PooItemKeys.DISC_HURT_SM64_SOUNDFONT, PooSongs.HURT_SM64_SOUNDFONT, "Embin", false);
     Item POOP_STAR_SWORD = sword(PooItemKeys.POOP_STAR_SWORD, PooToolMaterials.POOP_STAR, Rarity.RARE);
+    // 30 damage at 2.4 attacks/s (netherite: 8 at 1.6), +3 reach, full sweep damage, unbreakable
+    Item ABYSSAL_RIFTBLADE = register(PooItemKeys.ABYSSAL_RIFTBLADE, quickRarity(Rarity.EPIC)
+            .sword(PooToolMaterials.POOP_STAR, 3f, -1.6f)
+            .attributes(ItemAttributeModifiers.builder()
+                    .add(Attributes.ATTACK_DAMAGE, new AttributeModifier(Item.BASE_ATTACK_DAMAGE_ID, 29, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
+                    .add(Attributes.ATTACK_SPEED, new AttributeModifier(Item.BASE_ATTACK_SPEED_ID, -1.6, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
+                    .add(Attributes.ENTITY_INTERACTION_RANGE, new AttributeModifier(PooSMPMod.id("abyssal_riftblade_reach"), 3, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
+                    .add(Attributes.SWEEPING_DAMAGE_RATIO, new AttributeModifier(PooSMPMod.id("abyssal_riftblade_sweep"), 1, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
+                    .build())
+            .component(DataComponents.UNBREAKABLE, Unit.INSTANCE)
+            .fireResistant()
+    );
     Item POOP_STAR_SHOVEL = shovel(PooItemKeys.POOP_STAR_SHOVEL, PooToolMaterials.POOP_STAR, Rarity.RARE);
     Item POOP_STAR_PICKAXE = pickaxe(PooItemKeys.POOP_STAR_PICKAXE, PooToolMaterials.POOP_STAR, Rarity.RARE);
     Item POOP_STAR_AXE = axe(PooItemKeys.POOP_STAR_AXE, PooToolMaterials.POOP_STAR, Rarity.RARE, 6f, -3f);

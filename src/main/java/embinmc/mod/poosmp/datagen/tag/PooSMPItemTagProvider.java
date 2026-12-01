@@ -42,6 +42,7 @@ public class PooSMPItemTagProvider extends FabricTagProvider.ItemTagProvider {
         this.builder(ItemTags.SWORDS).setReplace(false)
             .add(PooItemKeys.RED_POO_SWORD)
             .add(PooItemKeys.POOP_STAR_SWORD)
+            .add(PooItemKeys.ABYSSAL_RIFTBLADE)
         ;
         this.builder(ItemTags.PICKAXES).setReplace(false)
             .add(PooItemKeys.RED_POO_PICKAXE)
