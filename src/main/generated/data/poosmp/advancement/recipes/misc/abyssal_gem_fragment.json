@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_abyssal_riftblade": {
+      "conditions": {
+        "items": [
+          {
+            "items": "poosmp:abyssal_riftblade"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "poosmp:abyssal_gem_fragment"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_abyssal_riftblade"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "poosmp:abyssal_gem_fragment"
+    ]
+  }
+}

@@ -1,5 +1,8 @@
 package embinmc.mod.poosmp;
 
+import embinmc.mod.poosmp.item.RoyalCrown;
+import embinmc.mod.poosmp.item.BoomboxItem;
+import embinmc.mod.poosmp.item.BountyItems;
 import embinmc.mod.poosmp.item.PooEnchantmentEvents;
 import embinmc.mod.poosmp.entity.PooEntities;
 import embinmc.mod.poosmp.item.PooHammers;
@@ -53,6 +56,9 @@ public class PooSMPMod implements ModInitializer {
 		if (JUST_HAMMERS_LOADED) PooHammers.init();
 		PooSMPEvents.register();
 		PooEnchantmentEvents.register();
+		BountyItems.register();
+		BoomboxItem.register();
+		RoyalCrown.register();
 		PooItemGroups.register();
 		PooSMPPoi.init();
 		PooMessages.register();

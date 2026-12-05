@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "poosmp:abyssal_riftblade"
+  ],
+  "result": {
+    "count": 9,
+    "id": "poosmp:abyssal_gem_fragment"
+  }
+}

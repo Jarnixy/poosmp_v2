@@ -18,6 +18,7 @@ public interface PooBlockKeys {
     ResourceKey<Block> DDE_BLOCK =              create("ddededodediamante_block");
     ResourceKey<Block> PENIS_BLOCK =            create(Identifier.DEFAULT_NAMESPACE, "penis");
     ResourceKey<Block> BANKERS_TABLE =          create("bankers_table");
+    ResourceKey<Block> BOOMBOX =                create("boombox");
     ResourceKey<Block> RED_POO_BLOCK =          create("red_poo_block");
     ResourceKey<Block> ANNOYANCE_DRAGON =       create("ear_destroyer_9000");
     ResourceKey<Block> FAKE_DIRT =              create("fake_dirt");

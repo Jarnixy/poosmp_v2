@@ -1,5 +1,6 @@
 package embinmc.mod.poosmp.command;
 
+import embinmc.mod.poosmp.item.RoyalCrown;
 import com.mojang.authlib.GameProfile;
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.CommandDispatcher;
@@ -81,8 +82,10 @@ public interface PooSMPCommands {
                 return false;
             double profit = itemValue.sellValue() * itemStack.getCount();
             PooSavedData savedData = PooSavedData.get(context.getSource().getServer());
-            savedData.addBalance(player, profit);
-            player.sendSystemMessage(Component.literal("Sold " + itemStack + " for $%,.2f".formatted(profit)));
+            double tax = RoyalCrown.collectTax(context.getSource().getServer(), player, profit);
+            savedData.addBalance(player, profit - tax);
+            player.sendSystemMessage(Component.literal("Sold " + itemStack + " for $%,.2f".formatted(profit - tax)
+                + (tax > 0 ? " ($%,.2f royal tax)".formatted(tax) : "")));
             itemStack.setCount(0);
             return true;
         };

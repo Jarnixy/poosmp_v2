@@ -1,151 +1,159 @@
 {
-	"music_disc.trifecta_cap":{
+	"music_disc.trifecta_cap": {
 		"category": "record",
 		"sounds": [
 			{
-				"name":"poosmp:records/trifecta_cap",
-				"stream":true
+				"name": "poosmp:records/trifecta_cap",
+				"stream": true
 			}
 		]
 	},
-	"music_disc.butterflies_and_hurricanes_instrumental":{
+	"music_disc.butterflies_and_hurricanes_instrumental": {
 		"category": "record",
-		"sounds":[
+		"sounds": [
 			{
-				"name":"poosmp:records/butterflies_and_hurricanes_instrumental",
-				"stream":true
+				"name": "poosmp:records/butterflies_and_hurricanes_instrumental",
+				"stream": true
 			}
 		]
 	},
-	"music_disc.buddy_holly":{
+	"music_disc.buddy_holly": {
 		"category": "record",
-		"sounds":[
+		"sounds": [
 			{
-				"name":"poosmp:records/buddy_holly",
-				"stream":true
+				"name": "poosmp:records/buddy_holly",
+				"stream": true
 			}
 		]
 	},
-	"music_disc.stereo_madness":{
+	"music_disc.stereo_madness": {
 		"category": "record",
-		"sounds":[
+		"sounds": [
 			{
-				"name":"poosmp:records/stereo_madness",
-				"stream":true
+				"name": "poosmp:records/stereo_madness",
+				"stream": true
 			}
 		]
 	},
-	"music_disc.not_like_us":{
+	"music_disc.not_like_us": {
 		"category": "record",
-		"sounds":[
+		"sounds": [
 			{
-				"name":"poosmp:records/not_like_us",
-				"stream":true
+				"name": "poosmp:records/not_like_us",
+				"stream": true
 			}
 		]
 	},
-	"music_disc.resistance_instrumental":{
+	"music_disc.resistance_instrumental": {
 		"category": "record",
-		"sounds":[
+		"sounds": [
 			{
-				"name":"poosmp:records/resistance_instrumental",
-				"stream":true
+				"name": "poosmp:records/resistance_instrumental",
+				"stream": true
 			}
 		]
 	},
-	"music_disc.bliss_instrumental":{
+	"music_disc.bliss_instrumental": {
 		"category": "record",
-		"sounds":[
+		"sounds": [
 			{
-				"name":"poosmp:records/bliss_instrumental",
-				"stream":true
+				"name": "poosmp:records/bliss_instrumental",
+				"stream": true
 			}
 		]
 	},
-	"music_disc.endlessly_instrumental":{
+	"music_disc.endlessly_instrumental": {
 		"category": "record",
-		"sounds":[
+		"sounds": [
 			{
-				"name":"poosmp:records/endlessly_instrumental",
-				"stream":true
+				"name": "poosmp:records/endlessly_instrumental",
+				"stream": true
 			}
 		]
 	},
-	"music_disc.endlessly":{
+	"music_disc.endlessly": {
 		"category": "record",
-		"sounds":[
+		"sounds": [
 			{
-				"name":"poosmp:records/endlessly",
-				"stream":true
+				"name": "poosmp:records/endlessly",
+				"stream": true
 			}
 		]
 	},
-	"music_disc.endlessly.stereo":{
+	"music_disc.endlessly.stereo": {
 		"category": "record",
-		"sounds":[
+		"sounds": [
 			{
-				"name":"poosmp:stereo/endlessly_stereo",
-				"stream":true
+				"name": "poosmp:stereo/endlessly_stereo",
+				"stream": true
 			}
 		]
 	},
-	"sus":{
-		"subtitle":"subtitles.poosmp.sus",
-		"sounds":[
+	"sus": {
+		"subtitle": "subtitles.poosmp.sus",
+		"sounds": [
 			{
-				"name":"poosmp:kratos_scream",
-				"weight":5,
-				"volume":1.0
+				"name": "poosmp:kratos_scream",
+				"weight": 5,
+				"volume": 1.0
 			},
 			{
-				"name":"poosmp:mariofunny",
-				"weight":2,
-				"volume":3.0
+				"name": "poosmp:mariofunny",
+				"weight": 2,
+				"volume": 3.0
 			}
 		]
 	},
-	"music_disc.story_of_undertale":{
-		"category":"record",
-		"sounds":[
+	"music_disc.story_of_undertale": {
+		"category": "record",
+		"sounds": [
 			{
-				"name":"poosmp:stereo/story_of_undertale",
-				"stream":true
+				"name": "poosmp:stereo/story_of_undertale",
+				"stream": true
 			}
 		]
 	},
-	"annoyance.ooblep":{
-		"subtitle":"subtitles.poosmp.annoyance.ooblep",
-		"sounds":[
+	"annoyance.ooblep": {
+		"subtitle": "subtitles.poosmp.annoyance.ooblep",
+		"sounds": [
 			{
-				"name":"poosmp:tf2_kill",
-				"volume":1.0
+				"name": "poosmp:tf2_kill",
+				"volume": 1.0
 			}
 		]
 	},
-	"music_disc.the_skibidi_penguinmod_song":{
-		"category":"record",
-		"sounds":[
+	"music_disc.the_skibidi_penguinmod_song": {
+		"category": "record",
+		"sounds": [
 			{
-				"name":"poosmp:records/the_skibidi_penguinmod_song",
-				"stream":true
+				"name": "poosmp:records/the_skibidi_penguinmod_song",
+				"stream": true
 			}
 		]
 	},
-	"music_disc.hurt_sm64_soundfont":{
-		"category":"record",
-		"sounds":[
+	"music_disc.hurt_sm64_soundfont": {
+		"category": "record",
+		"sounds": [
 			{
-				"name":"poosmp:records/hurt_sm64_soundfont",
-				"stream":true
+				"name": "poosmp:records/hurt_sm64_soundfont",
+				"stream": true
 			}
 		]
 	},
-	"item.no":{
-		"subtitle":"subtitles.poosmp.item.no",
-		"sounds":[
+	"item.no": {
+		"subtitle": "subtitles.poosmp.item.no",
+		"sounds": [
 			{
-				"name":"poosmp:no",
-				"stream":true
+				"name": "poosmp:no",
+				"stream": true
+			}
+		]
+	},
+	"boombox_stream": {
+		"sounds": [
+			{
+				"name": "poosmp:no",
+				"stream": true
 			}
 		]
 	}

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "d": "minecraft:dragon_head",
+    "f": "poosmp:abyssal_gem_fragment",
+    "h": "minecraft:heavy_core",
+    "n": "minecraft:netherite_block",
+    "p": "poosmp:poop_star"
+  },
+  "pattern": [
+    "hdh",
+    "npn",
+    "f f"
+  ],
+  "result": {
+    "count": 1,
+    "id": "poosmp:abyssal_crown"
+  }
+}

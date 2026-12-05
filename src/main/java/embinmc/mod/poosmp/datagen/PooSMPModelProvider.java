@@ -1,5 +1,9 @@
 package embinmc.mod.poosmp.datagen;
 
+import net.minecraft.core.Direction;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.client.data.models.blockstates.PropertyDispatch;
+import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
 import embinmc.mod.poosmp.PooSMPMod;
 import embinmc.mod.poosmp.block.PooBlockFamilies;
 import embinmc.mod.poosmp.block.PooBlocks;
@@ -89,6 +93,10 @@ public class PooSMPModelProvider extends FabricModelProvider {
         gen.createTrivialCube(PooBlocks.ANNOYANCE_SUS);
         gen.createTrivialCube(PooBlocks.DDE_BLOCK);
         gen.createTrivialCube(PooBlocks.BANKERS_TABLE);
+        gen.blockStateOutput.accept(MultiVariantGenerator.dispatch(PooBlocks.BOOMBOX, BlockModelGenerators.plainVariant(PooSMPMod.id("block/boombox")))
+            .with(PropertyDispatch.modify(BlockStateProperties.HORIZONTAL_FACING) // model's speakers face south
+                .select(Direction.SOUTH, BlockModelGenerators.NOP).select(Direction.WEST, BlockModelGenerators.Y_ROT_90)
+                .select(Direction.NORTH, BlockModelGenerators.Y_ROT_180).select(Direction.EAST, BlockModelGenerators.Y_ROT_270)));
         gen.createTrivialCube(PooBlocks.RED_POO_BLOCK);
         gen.createTrivialCube(PooBlocks.DRAGON_ANNOYANCE);
         gen.createFullAndCarpetBlocks(PooBlocks.DIM_MOSS_BLOCK, PooBlocks.DIM_MOSS_CARPET);
@@ -157,6 +165,18 @@ public class PooSMPModelProvider extends FabricModelProvider {
         gen.generateFlatItem(PooItems.BOOST_THERMOMETER_COLD, ModelTemplates.FLAT_ITEM);
         gen.generateFlatItem(PooItems.BOOST_THERMOMETER_HOT, ModelTemplates.FLAT_ITEM);
         gen.generateFlatItem(PooItems.BOOST_THERMOMETER_PORD, ModelTemplates.FLAT_ITEM);
+        gen.generateFlatItem(PooItems.ABYSSAL_GEM_FRAGMENT, ModelTemplates.FLAT_ITEM);
+        gen.generateFlatItem(PooItems.ABYSSAL_DAGGER, ModelTemplates.FLAT_HANDHELD_ITEM);
+        // 3D voxel crown (resources/.../abyssal_crown_3d.json) on heads and in hands, 32x32 icon in GUI/ground/item frames
+        gen.itemModelOutput.accept(PooItems.ABYSSAL_CROWN, ItemModelGenerators.createFlatModelDispatch(
+            ItemModelUtils.plainModel(gen.createFlatItemModel(PooItems.ABYSSAL_CROWN, ModelTemplates.FLAT_ITEM)),
+            ItemModelUtils.plainModel(ModelLocationUtils.getModelLocation(PooItems.ABYSSAL_CROWN, "_3d"))
+        ));
+        // 3D boombox (resources/.../boombox_3d.json) in hand, 32x32 icon in GUI/ground/item frames
+        gen.itemModelOutput.accept(PooItems.BOOMBOX, ItemModelGenerators.createFlatModelDispatch(
+            ItemModelUtils.plainModel(gen.createFlatItemModel(PooItems.BOOMBOX, ModelTemplates.FLAT_ITEM)),
+            ItemModelUtils.plainModel(ModelLocationUtils.getModelLocation(PooItems.BOOMBOX, "_3d"))
+        ));
     }
 
     private void generateTrimmedTools(@NonNull ItemModelGenerators gen) {

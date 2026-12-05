@@ -1,0 +1,33 @@
+{
+  "parent": "poosmp:poosmp/obtain_red_poo",
+  "criteria": {
+    "abyssal_crown": {
+      "conditions": {
+        "items": [
+          {
+            "items": "poosmp:abyssal_crown"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": "Get your hands on the one and only Abyssal Crown",
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "poosmp:abyssal_crown"
+    },
+    "title": "Heavy Is the Head"
+  },
+  "requirements": [
+    [
+      "abyssal_crown"
+    ]
+  ],
+  "rewards": {
+    "experience": 500
+  },
+  "sends_telemetry_event": false
+}

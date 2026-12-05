@@ -1,5 +1,10 @@
 package embinmc.mod.poosmp.client;
 
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.InteractionHand;
+import embinmc.mod.poosmp.client.screen.BoomboxScreen;
+import embinmc.mod.poosmp.block.BoomboxBlockEntity;
+import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import embinmc.mod.poosmp.entity.PooEntities;
 import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
@@ -110,6 +115,12 @@ public class PooSMPClient implements ClientModInitializer {
         PooMessages.registerS2C();
         EntityRenderers.register(PooEntities.FLAMING_POO_BALL, ThrownItemRenderer::new);
         ClientEnchantmentEffects.register();
+        UseBlockCallback.EVENT.register((player, level, hand, hit) -> { // fires on the integrated server too, hence the side check
+            if (!level.isClientSide() || player.isSecondaryUseActive() || hand != InteractionHand.MAIN_HAND
+                    || !(level.getBlockEntity(hit.getBlockPos()) instanceof BoomboxBlockEntity boombox)) return InteractionResult.PASS;
+            Minecraft.getInstance().setScreen(new BoomboxScreen(hit.getBlockPos(), boombox.url(), boombox.playing()));
+            return InteractionResult.SUCCESS;
+        });
 
         ClientTickEvents.END_CLIENT_TICK.register(PooSMPMod.id("open_upgrades_screen"), client -> {
             while (openUpgradesScreen.consumeClick()) {

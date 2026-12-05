@@ -43,6 +43,7 @@ public class PooSMPItemTagProvider extends FabricTagProvider.ItemTagProvider {
             .add(PooItemKeys.RED_POO_SWORD)
             .add(PooItemKeys.POOP_STAR_SWORD)
             .add(PooItemKeys.ABYSSAL_RIFTBLADE)
+            .add(PooItemKeys.ABYSSAL_DAGGER)
         ;
         this.builder(ItemTags.PICKAXES).setReplace(false)
             .add(PooItemKeys.RED_POO_PICKAXE)
@@ -67,6 +68,7 @@ public class PooSMPItemTagProvider extends FabricTagProvider.ItemTagProvider {
             .add(PooItemKeys.POOP_STAR_HOE)
         ;
         this.builder(ItemTags.HEAD_ARMOR).setReplace(false)
+            .add(PooItemKeys.ABYSSAL_CROWN)
             .add(PooItemKeys.RED_POO_HELMET)
             .add(PooItemKeys.POOP_STAR_HELMET)
         ;
@@ -141,6 +143,7 @@ public class PooSMPItemTagProvider extends FabricTagProvider.ItemTagProvider {
             .addTag(PooItemTags.POOP_STAR_SET)
         ;
 
+        this.builder(PooItemTags.BOUNTY_ITEMS).add(PooItemKeys.ABYSSAL_CROWN);
         this.builder(PooItemTags.BANK_NOTES)
             .add(PooItemKeys.ONE_DOLLAR_BILL)
             .add(PooItemKeys.TWO_DOLLAR_BILL)

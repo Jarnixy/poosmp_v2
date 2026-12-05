@@ -1,0 +1,26 @@
+{
+  "parent": "poosmp:poosmp/abyssal_crown",
+  "criteria": {
+    "reign": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": "Wear the Abyssal Crown for 2.5 hours without dying",
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "minecraft:clock"
+    },
+    "title": "Long Live the King"
+  },
+  "requirements": [
+    [
+      "reign"
+    ]
+  ],
+  "rewards": {
+    "experience": 1000
+  },
+  "sends_telemetry_event": false
+}

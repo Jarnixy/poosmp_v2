@@ -50,6 +50,10 @@ dependencies {
 	api 'com.electronwill.night-config:toml:3.8.1'
 
 	include "maven.modrinth:embin-strange_items:1.5.0-fabric,1.21.11"
+
+	// MP3 decoding for the boombox's catbox links (Minecraft itself only plays .ogg)
+	implementation "javazoom:jlayer:1.0.1"
+	include "javazoom:jlayer:1.0.1"
 }
 
 loom {

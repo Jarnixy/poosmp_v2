@@ -1,0 +1,36 @@
+{
+  "parent": "poosmp:poosmp/abyssal_crown",
+  "criteria": {
+    "regicide": {
+      "conditions": {
+        "entity": {
+          "type": "minecraft:player",
+          "equipment": {
+            "head": {
+              "items": "poosmp:abyssal_crown"
+            }
+          }
+        }
+      },
+      "trigger": "minecraft:player_killed_entity"
+    }
+  },
+  "display": {
+    "description": "Kill the player wearing the Abyssal Crown",
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "minecraft:netherite_sword"
+    },
+    "title": "Regicide"
+  },
+  "requirements": [
+    [
+      "regicide"
+    ]
+  ],
+  "rewards": {
+    "experience": 500
+  },
+  "sends_telemetry_event": false
+}

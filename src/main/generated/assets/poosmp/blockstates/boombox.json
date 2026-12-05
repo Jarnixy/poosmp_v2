@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "poosmp:block/boombox",
+      "y": 270
+    },
+    "facing=north": {
+      "model": "poosmp:block/boombox",
+      "y": 180
+    },
+    "facing=south": {
+      "model": "poosmp:block/boombox"
+    },
+    "facing=west": {
+      "model": "poosmp:block/boombox",
+      "y": 90
+    }
+  }
+}

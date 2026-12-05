@@ -16,6 +16,9 @@
   "slots": [
     "mainhand"
   ],
-  "supported_items": "poosmp:abyssal_riftblade",
+  "supported_items": [
+    "poosmp:abyssal_riftblade",
+    "poosmp:abyssal_dagger"
+  ],
   "weight": 2
 }

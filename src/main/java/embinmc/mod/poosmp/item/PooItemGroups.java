@@ -40,6 +40,7 @@ public class PooItemGroups {
                     output.accept(PooItems.RED_NETHER_BRICK);
                     output.accept(PooItems.RING);
                     output.accept(PooItems.BLANK_MUSIC_DISC);
+                    output.accept(PooItems.BOOMBOX);
                     output.accept(PooItems.GEAR);
                     output.accept(PooItems.SCREW);
                     output.accept(PooItems.GLASS_SHARD);
@@ -102,6 +103,9 @@ public class PooItemGroups {
                     output.accept(PooItems.POOP_STAR_HOE);
                     if (PooSMPMod.JUST_HAMMERS_LOADED) PooHammers.ALL.forEach(output::accept);
                     output.accept(PooItems.ABYSSAL_RIFTBLADE);
+                    output.accept(PooItems.ABYSSAL_GEM_FRAGMENT);
+                    output.accept(PooItems.ABYSSAL_DAGGER);
+                    output.accept(PooItems.ABYSSAL_CROWN);
 
                     // sticks
                     output.accept(PooItems.POOP_STICK);

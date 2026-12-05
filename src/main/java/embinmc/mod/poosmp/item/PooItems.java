@@ -13,12 +13,14 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Unit;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlotGroup;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
@@ -27,9 +29,11 @@ import net.minecraft.world.item.*;
 import net.minecraft.world.item.component.Consumable;
 import net.minecraft.world.item.component.Consumables;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
+import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.world.item.component.ItemLore;
 import net.minecraft.world.item.equipment.ArmorMaterial;
 import net.minecraft.world.item.equipment.ArmorType;
+import net.minecraft.world.item.equipment.Equippable;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.Block;
@@ -271,6 +275,24 @@ public interface PooItems {
             .add(Attributes.SWEEPING_DAMAGE_RATIO, new AttributeModifier(PooSMPMod.id("abyssal_riftblade_sweep"), 1, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
             .build())
         .durability(16384)
+        .fireResistant()
+    );
+    // the Riftblade broken down in a crafting grid gives 9 of these
+    Item ABYSSAL_GEM_FRAGMENT = register(PooItemKeys.ABYSSAL_GEM_FRAGMENT, quickRarity(Rarity.RARE));
+    // fast and weak (5 damage, 3.2 attacks/s) so Riftstrike triggers often: an escape weapon
+    Item ABYSSAL_DAGGER = register(PooItemKeys.ABYSSAL_DAGGER, quickRarity(Rarity.RARE)
+        .sword(PooToolMaterials.RED_POO, -1f, -0.8f)
+    );
+    // one per server, bounty item; +5 hearts on top of the armor (behaviour in AbyssalCrownItem)
+    Item BOOMBOX = register(PooItemKeys.BOOMBOX, p -> new BoomboxItem(PooBlocks.BOOMBOX, p), quickRarity(Rarity.UNCOMMON).stacksTo(1).useBlockDescriptionPrefix()
+        .component(DataComponents.CONTAINER, ItemContainerContents.EMPTY)
+    );
+    Item ABYSSAL_CROWN = register(PooItemKeys.ABYSSAL_CROWN, AbyssalCrownItem::new, quickRarity(Rarity.EPIC)
+        .humanoidArmor(PooArmorMaterials.ABYSSAL_CROWN, ArmorType.HELMET)
+        // no equipment asset: with none, the head layer draws the 3D item model (models/item/abyssal_crown_3d.json) on the head
+        .component(DataComponents.EQUIPPABLE, Equippable.builder(EquipmentSlot.HEAD).setEquipSound(SoundEvents.ARMOR_EQUIP_NETHERITE).build())
+        .attributes(PooArmorMaterials.ABYSSAL_CROWN.createAttributes(ArmorType.HELMET).withModifierAdded(
+            Attributes.MAX_HEALTH, new AttributeModifier(PooSMPMod.id("abyssal_crown_health"), 10, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.HEAD))
         .fireResistant()
     );
 

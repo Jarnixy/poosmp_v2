@@ -124,7 +124,7 @@ public class PooSMPRegistriesProvider extends FabricDynamicRegistryProvider {
                         2, 3, Enchantment.dynamicCost(5, 10), Enchantment.dynamicCost(55, 10), 2, EquipmentSlotGroup.MAINHAND)));
         // Abyssal Riftblade only: 25% chance per hit to teleport the target; behaviour lives in PooEnchantmentEvents
         registerCustomNameEnchantment(context, PooEnchantments.RIFTSTRIKE, Component.literal("Riftstrike").withColor(0x2FD3C8),
-                Enchantment.enchantment(Enchantment.definition(HolderSet.direct(items.getOrThrow(PooItemKeys.ABYSSAL_RIFTBLADE)),
+                Enchantment.enchantment(Enchantment.definition(HolderSet.direct(items.getOrThrow(PooItemKeys.ABYSSAL_RIFTBLADE), items.getOrThrow(PooItemKeys.ABYSSAL_DAGGER)),
                         2, 1, Enchantment.constantCost(20), Enchantment.constantCost(50), 4, EquipmentSlotGroup.MAINHAND)));
 
         // ---- armor ----
