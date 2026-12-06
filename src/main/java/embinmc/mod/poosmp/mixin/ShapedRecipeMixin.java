@@ -2,7 +2,7 @@ package embinmc.mod.poosmp.mixin;
 
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.llamalad7.mixinextras.sugar.Local;
-import embinmc.mod.poosmp.item.AbyssalCrownItem;
+import embinmc.mod.poosmp.item.PooItemTags;
 import embinmc.mod.poosmp.misc.OneOfAKindData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
@@ -21,7 +21,7 @@ public abstract class ShapedRecipeMixin {
     // one-per-server items: once crafted, their recipe never matches again (crafting table and crafter)
     @ModifyReturnValue(method = "matches(Lnet/minecraft/world/item/crafting/CraftingInput;Lnet/minecraft/world/level/Level;)Z", at = @At("RETURN"))
     private boolean poosmp$oneOfAKind(boolean original, @Local(argsOnly = true) Level level) {
-        return original && !(this.result.getItem() instanceof AbyssalCrownItem
+        return original && !(this.result.is(PooItemTags.ONE_OF_A_KIND)
                 && level instanceof ServerLevel serverLevel && OneOfAKindData.get(serverLevel.getServer()).isCrafted(this.result.getItem()));
     }
 }

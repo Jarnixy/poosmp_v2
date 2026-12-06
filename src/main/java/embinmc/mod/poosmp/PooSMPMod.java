@@ -9,6 +9,7 @@ import embinmc.mod.poosmp.item.PooHammers;
 import net.fabricmc.loader.api.FabricLoader;
 
 import embinmc.mod.poosmp.block.PooBlocks;
+import embinmc.mod.poosmp.block.PooBlockEntities;
 import embinmc.mod.poosmp.command.PooSMPCommands;
 import embinmc.mod.poosmp.event.PooSMPEvents;
 import embinmc.mod.poosmp.item.PooItemGroups;
@@ -68,6 +69,7 @@ public class PooSMPMod implements ModInitializer {
 		});
 		PooSMPVillagers.init();
 		TradeConstructors.register_villager_trades();
+		PooBlockEntities.init();
 	}
 
 	public static Identifier id(String path) {

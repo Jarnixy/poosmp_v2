@@ -390,6 +390,16 @@ public class PooSMPRecipeProvider extends FabricRecipeProvider {
                     .define('c', PooItems.RED_POO_BLOCK)
                     .unlockedBy(getHasName(PooItems.POOP_STAR_CORE), this.has(PooItems.POOP_STAR_CORE))
                     .save(this.output);
+                this.shapedSpecial(RecipeCategory.TOOLS, PooItems.BOOST_THERMOMETER_COLD)
+                    .pattern("aba")
+                    .pattern("cac")
+                    .pattern("ada")
+                    .define('a', Items.BLUE_ICE)
+                    .define('b', Items.FLINT_AND_STEEL)
+                    .define('c', Items.WATER_BUCKET)
+                    .define('d', Items.OBSIDIAN)
+                    .unlockedBy(getHasName(Items.BLUE_ICE), this.has(Items.BLUE_ICE))
+                    .save(this.output);
                 this.shapeless(RecipeCategory.MISC, PooItems.ABYSSAL_GEM_FRAGMENT, 9)
                     .requires(PooItems.ABYSSAL_RIFTBLADE)
                     .unlockedBy(getHasName(PooItems.ABYSSAL_RIFTBLADE), this.has(PooItems.ABYSSAL_RIFTBLADE))
@@ -412,16 +422,6 @@ public class PooSMPRecipeProvider extends FabricRecipeProvider {
                     .define('p', PooItems.POOP_STAR)
                     .define('f', PooItems.ABYSSAL_GEM_FRAGMENT)
                     .unlockedBy(getHasName(PooItems.POOP_STAR), this.has(PooItems.POOP_STAR))
-                    .save(this.output);
-                this.shapedSpecial(RecipeCategory.TOOLS, PooItems.BOOST_THERMOMETER_COLD)
-                    .pattern("aba")
-                    .pattern("cac")
-                    .pattern("ada")
-                    .define('a', Items.BLUE_ICE)
-                    .define('b', Items.FLINT_AND_STEEL)
-                    .define('c', Items.WATER_BUCKET)
-                    .define('d', Items.OBSIDIAN)
-                    .unlockedBy(getHasName(Items.BLUE_ICE), this.has(Items.BLUE_ICE))
                     .save(this.output);
             }
 

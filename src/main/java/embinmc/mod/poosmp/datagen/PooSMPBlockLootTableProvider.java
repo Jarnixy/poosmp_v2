@@ -27,10 +27,6 @@ public class PooSMPBlockLootTableProvider extends FabricBlockLootTableProvider {
     public void generate() {
         this.createSingleItemTableWithSilkTouch(PooBlocks.POOP_BLOCK, PooItems.POOPLET, ConstantValue.exactly(4f));
         this.dropSelf(PooBlocks.MISSINGNO_BLOCK);
-        this.add(PooBlocks.BOOMBOX, LootTable.lootTable().withPool(this.applyExplosionCondition(PooBlocks.BOOMBOX, LootPool.lootPool()
-            .setRolls(ConstantValue.exactly(1))
-            .add(LootItem.lootTableItem(PooBlocks.BOOMBOX).apply(CopyComponentsFunction.copyComponentsFromBlockEntity(LootContextParams.BLOCK_ENTITY)
-                .include(PooComponents.BOOMBOX_URL).include(DataComponents.CONTAINER))))));
         this.dropSelf(PooBlocks.POOP_BRICKS);
         this.dropSelf(PooBlocks.POOP_BRICK_STAIRS);
         this.add(PooBlocks.POOP_BRICK_SLAB, this::createSlabItemTable);
@@ -52,5 +48,9 @@ public class PooSMPBlockLootTableProvider extends FabricBlockLootTableProvider {
         this.add(Blocks.GLASS, glass -> this.createSingleItemTableWithSilkTouch(glass, PooItems.GLASS_SHARD, UniformGenerator.between(5f, 9f)));
         this.add(Blocks.GLASS_PANE, glass -> this.createSingleItemTableWithSilkTouch(glass, PooItems.GLASS_SHARD, UniformGenerator.between(1f, 3f)));
         this.dropSelf(PooBlocks.DARK_MATTER_POO_BLOCK);
+        this.add(PooBlocks.BOOMBOX, LootTable.lootTable().withPool(this.applyExplosionCondition(PooBlocks.BOOMBOX, LootPool.lootPool()
+            .setRolls(ConstantValue.exactly(1))
+            .add(LootItem.lootTableItem(PooBlocks.BOOMBOX).apply(CopyComponentsFunction.copyComponentsFromBlockEntity(LootContextParams.BLOCK_ENTITY)
+                .include(PooComponents.BOOMBOX_URL).include(DataComponents.CONTAINER))))));
     }
 }

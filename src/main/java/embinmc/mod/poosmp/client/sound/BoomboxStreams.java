@@ -29,7 +29,7 @@ import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CompletionException;
 
-/** Client side of boombox catbox links: download the mp3, play it attached to the entity holding the boombox. */
+/** Client side of boombox mp3 links: download the mp3, play it attached to the entity holding the boombox. */
 public final class BoomboxStreams {
     private static final int MAX_BYTES = 20 * 1024 * 1024;
     // our own sounds.json entry with "stream": true (Fabric's EMPTY_SOUND isn't registered in this version)

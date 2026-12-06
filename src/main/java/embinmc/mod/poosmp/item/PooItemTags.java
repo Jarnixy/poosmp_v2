@@ -43,6 +43,8 @@ public interface PooItemTags {
     TagKey<Item> POOP_STAR_CONVERTIBLE_LEGGINGS =   create("poop_star_convertibles/leggings");
     TagKey<Item> POOP_STAR_CONVERTIBLE_BOOTS =      create("poop_star_convertibles/boots");
 
+    TagKey<Item> ONE_OF_A_KIND = create("one_of_a_kind"); // only one can ever be crafted per world, see OneOfAKindData
+
     private static TagKey<Item> create(String id) {
         return TagKey.create(Registries.ITEM, PooSMPMod.id(id));
     }

@@ -10,7 +10,7 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 
-/** Right-click a placed boombox: paste a catbox mp3 link, Play / Stop. */
+/** Right-click a placed boombox: paste an mp3 link, Play / Stop. */
 public class BoomboxScreen extends Screen {
     private static final int WIDTH = 260;
     private final BlockPos pos;
@@ -29,9 +29,9 @@ public class BoomboxScreen extends Screen {
     @Override
     protected void init() {
         int x = (this.width - WIDTH) / 2, y = this.height / 2 - 30;
-        this.link = new EditBox(this.font, x, y, WIDTH, 20, Component.literal("catbox link"));
-        this.link.setMaxLength(64);
-        this.link.setHint(Component.literal("https://files.catbox.moe/abc123.mp3"));
+        this.link = new EditBox(this.font, x, y, WIDTH, 20, Component.literal("mp3 link"));
+        this.link.setMaxLength(256);
+        this.link.setHint(Component.literal("https://example.com/song.mp3"));
         this.link.setValue(this.startUrl);
         this.addRenderableWidget(this.link);
         this.setInitialFocus(this.link);
@@ -44,7 +44,7 @@ public class BoomboxScreen extends Screen {
     private void send(boolean play) {
         String url = this.link.getValue().trim();
         if (!url.isEmpty() && !BoomboxItem.isAllowedUrl(url)) {
-            this.hint = Component.literal("Only files.catbox.moe .mp3 links work");
+            this.hint = Component.literal("Only https links to an .mp3 file work");
             return;
         }
         ClientPlayNetworking.send(new ConfigureBoomboxPacket(this.pos, url, play));

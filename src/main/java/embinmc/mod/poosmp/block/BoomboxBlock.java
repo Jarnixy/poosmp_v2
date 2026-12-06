@@ -66,6 +66,6 @@ public class BoomboxBlock extends BaseEntityBlock {
 
     @Override
     public <T extends BlockEntity> @Nullable BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
-        return level.isClientSide() ? createTickerHelper(type, PooBlocks.BOOMBOX_ENTITY, BoomboxBlockEntity::clientTick) : null;
+        return level.isClientSide() ? createTickerHelper(type, PooBlockEntities.BOOMBOX, BoomboxBlockEntity::clientTick) : null;
     }
 }

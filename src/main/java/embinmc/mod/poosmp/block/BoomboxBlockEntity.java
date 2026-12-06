@@ -34,7 +34,7 @@ public class BoomboxBlockEntity extends BlockEntity {
     private String streaming = ""; // client only: the link this client is currently playing
 
     public BoomboxBlockEntity(BlockPos pos, BlockState state) {
-        super(PooBlocks.BOOMBOX_ENTITY, pos, state);
+        super(PooBlockEntities.BOOMBOX, pos, state);
     }
 
     public String url() {

@@ -14,7 +14,9 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.TooltipDisplay;
 import org.jspecify.annotations.Nullable;
 import java.util.function.Consumer;
-import java.util.regex.Pattern;
+import java.net.URI;
+import java.net.URISyntaxException;
+import java.util.Locale;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
@@ -55,20 +57,26 @@ public class BoomboxItem extends BlockItem {
         super(block, properties); // right-click a block to place it, right-click the air to play it in hand
     }
 
-    private static final Pattern CATBOX_MP3 = Pattern.compile("https://files\\.catbox\\.moe/[a-z0-9]{6}\\.mp3");
     private static final int MAX_STREAM_TICKS = 20 * 60 * 20; // song length is unknown server-side: treat links as "playing" for up to 20 min
 
-    /** Only catbox mp3 links, so a boombox can't make other players' games connect to arbitrary sites. */
+    /** Any https link whose path (not domain or query) ends in .mp3. Fits the 256-char packet limit. */
     public static boolean isAllowedUrl(String url) {
-        return CATBOX_MP3.matcher(url).matches();
+        if (url.length() > 256) return false;
+        try {
+            URI uri = new URI(url);
+            return "https".equals(uri.getScheme()) && uri.getHost() != null
+                && uri.getPath() != null && uri.getPath().toLowerCase(Locale.ROOT).endsWith(".mp3");
+        } catch (URISyntaxException e) {
+            return false;
+        }
     }
 
     /** Stops the music when a playing boombox ends up on the ground (dropped, or its holder died). */
     public static void register() {
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> dispatcher.register(Commands.literal("boombox")
             .then(Commands.literal("clear").executes(context -> setUrl(context.getSource(), null)))
-            .then(Commands.argument("catbox_link", StringArgumentType.greedyString())
-                .executes(context -> setUrl(context.getSource(), StringArgumentType.getString(context, "catbox_link").trim())))));
+            .then(Commands.argument("mp3_link", StringArgumentType.greedyString())
+                .executes(context -> setUrl(context.getSource(), StringArgumentType.getString(context, "mp3_link").trim())))));
         ServerEntityEvents.ENTITY_LOAD.register((entity, level) -> {
             if (entity instanceof ItemEntity item && item.getItem().getItem() instanceof BoomboxItem && isPlaying(item.getItem(), level))
                 stop(item.getItem(), level, entity);
@@ -84,7 +92,7 @@ public class BoomboxItem extends BlockItem {
             return InteractionResult.SUCCESS;
         }
         String url = boombox.get(PooComponents.BOOMBOX_URL);
-        if (url != null) { // a catbox link wins over a disc
+        if (url != null) { // an mp3 link wins over a disc
             sendStream(player, url);
             boombox.set(PooComponents.BOOMBOX_PLAYING_UNTIL, serverLevel.getGameTime() + MAX_STREAM_TICKS);
             player.displayClientMessage(Component.literal("Now playing: " + url.substring(url.lastIndexOf('/') + 1)).withStyle(ChatFormatting.LIGHT_PURPLE), true);
@@ -127,7 +135,7 @@ public class BoomboxItem extends BlockItem {
             return 0;
         }
         if (url != null && !isAllowedUrl(url)) {
-            source.sendFailure(Component.literal("Only files.catbox.moe .mp3 links work, like https://files.catbox.moe/abc123.mp3"));
+            source.sendFailure(Component.literal("Only https links to an .mp3 file work, like https://example.com/song.mp3"));
             return 0;
         }
         if (isPlaying(boombox, player.level())) stop(boombox, player.level(), player);

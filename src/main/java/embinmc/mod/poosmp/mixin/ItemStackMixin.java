@@ -21,6 +21,10 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.TooltipDisplay;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.Inject;
+import net.minecraft.world.level.Level;
+import embinmc.mod.poosmp.misc.OneOfAKindData;
 import org.spongepowered.asm.mixin.injection.At;
 
 import java.util.Optional;
@@ -63,5 +67,15 @@ public abstract class ItemStackMixin {
         String formatted = "Sells for $%,.2f".formatted(value.sellValue());
         Component sellText = Component.literal(formatted).withStyle(ChatFormatting.GRAY);
         consumer.accept(sellText);
+    }
+
+    @Inject(method = "onCraftedBy", at = @At("HEAD"))
+    private void poosmp$claimOneOfAKind(Player player, int amount, CallbackInfo ci) {
+        OneOfAKindData.claim((ItemStack) (Object) this, player.level(), player);
+    }
+
+    @Inject(method = "onCraftedBySystem", at = @At("HEAD"))
+    private void poosmp$claimOneOfAKindCrafter(Level level, CallbackInfo ci) {
+        OneOfAKindData.claim((ItemStack) (Object) this, level, null);
     }
 }

@@ -18,7 +18,6 @@ public interface PooBlockKeys {
     ResourceKey<Block> DDE_BLOCK =              create("ddededodediamante_block");
     ResourceKey<Block> PENIS_BLOCK =            create(Identifier.DEFAULT_NAMESPACE, "penis");
     ResourceKey<Block> BANKERS_TABLE =          create("bankers_table");
-    ResourceKey<Block> BOOMBOX =                create("boombox");
     ResourceKey<Block> RED_POO_BLOCK =          create("red_poo_block");
     ResourceKey<Block> ANNOYANCE_DRAGON =       create("ear_destroyer_9000");
     ResourceKey<Block> FAKE_DIRT =              create("fake_dirt");
@@ -29,6 +28,7 @@ public interface PooBlockKeys {
     ResourceKey<Block> DIM_MOSS_CARPET =        create("dim_moss_carpet");
     ResourceKey<Block> ANNOYANCE_DEHEED =       create("glue_factory");
     ResourceKey<Block> DARK_MATTER_POO_BLOCK =  create("dark_matter_poo_block");
+    ResourceKey<Block> BOOMBOX =                create("boombox");
 
     private static ResourceKey<Block> create(String namespace, String id) {
         return ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(namespace, id));

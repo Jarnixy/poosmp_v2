@@ -1,7 +1,5 @@
 package embinmc.mod.poosmp.block;
 
-import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
-import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.SoundType;
 import embinmc.mod.poosmp.PooSMPMod;
 import embinmc.mod.poosmp.annoyance.Annoyance;
@@ -64,9 +62,6 @@ public interface PooBlocks {
     Block DDE_BLOCK = register(PooBlockKeys.DDE_BLOCK, properties().mapColor(DyeColor.MAGENTA).strength(1f));
     Block PENIS_BLOCK = register(PooBlockKeys.PENIS_BLOCK, GrassBlock::new, copy(Blocks.GRASS_BLOCK));
     Block BANKERS_TABLE = register(PooBlockKeys.BANKERS_TABLE, copy(Blocks.FLETCHING_TABLE).mapColor(DyeColor.BROWN));
-    Block BOOMBOX = register(PooBlockKeys.BOOMBOX, BoomboxBlock::new, properties().strength(1.0F).sound(SoundType.METAL).noOcclusion().mapColor(DyeColor.BLACK));
-    BlockEntityType<BoomboxBlockEntity> BOOMBOX_ENTITY = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, PooSMPMod.id("boombox"),
-        FabricBlockEntityTypeBuilder.create(BoomboxBlockEntity::new, BOOMBOX).build());
     Block RED_POO_BLOCK = register(PooBlockKeys.RED_POO_BLOCK, properties()
             .requiresCorrectToolForDrops().mapColor(DyeColor.RED)
             .strength(2.5f).sound(SoundType.BONE_BLOCK)
@@ -90,6 +85,7 @@ public interface PooBlocks {
     );
     Block DEHEED_ANNOYANCE = registerAnnoyance(PooBlockKeys.ANNOYANCE_DEHEED, Annoyances.DEHEED, MapColor.TERRACOTTA_WHITE, Annoyances::onSoundDeheed);
     Block DARK_MATTER_POO_BLOCK = register(PooBlockKeys.DARK_MATTER_POO_BLOCK, properties().mapColor(MapColor.COLOR_BLACK).strength(3f, 6f));
+    Block BOOMBOX = register(PooBlockKeys.BOOMBOX, BoomboxBlock::new, properties().strength(1.0F).sound(SoundType.METAL).noOcclusion().mapColor(DyeColor.BLACK));
 
     private static BlockBehaviour.Properties copy(Block block) {
         return BlockBehaviour.Properties.ofFullCopy(block);

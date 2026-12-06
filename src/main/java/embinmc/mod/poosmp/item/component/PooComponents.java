@@ -70,6 +70,6 @@ public interface PooComponents {
     DataComponentType<DecodeExceptionComponent> DECODE_EXCEPTION = registerBasic("decode_exception", DecodeExceptionComponent.CODEC, DecodeExceptionComponent.STREAM_CODEC);
     DataComponentType<Double> CHEQUE = registerBasic("cheque", Codec.doubleRange(0.01D, Double.MAX_VALUE), ByteBufCodecs.DOUBLE);
     DataComponentType<Integer> CROWN_REIGN_TICKS = registerBasic("crown_reign_ticks", Codec.INT, ByteBufCodecs.VAR_INT); // worn time since the last death
-    DataComponentType<String> BOOMBOX_URL = registerBasic("boombox_url", Codec.STRING, ByteBufCodecs.STRING_UTF8); // a files.catbox.moe mp3
+    DataComponentType<String> BOOMBOX_URL = registerBasic("boombox_url", Codec.STRING, ByteBufCodecs.STRING_UTF8); // an https .mp3 link
     DataComponentType<Long> BOOMBOX_PLAYING_UNTIL = registerBasic("boombox_playing_until", Codec.LONG, ByteBufCodecs.VAR_LONG); // game time the song ends
 }

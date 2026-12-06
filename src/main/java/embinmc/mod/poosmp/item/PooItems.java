@@ -284,9 +284,6 @@ public interface PooItems {
         .sword(PooToolMaterials.RED_POO, -1f, -0.8f)
     );
     // one per server, bounty item; +5 hearts on top of the armor (behaviour in AbyssalCrownItem)
-    Item BOOMBOX = register(PooItemKeys.BOOMBOX, p -> new BoomboxItem(PooBlocks.BOOMBOX, p), quickRarity(Rarity.UNCOMMON).stacksTo(1).useBlockDescriptionPrefix()
-        .component(DataComponents.CONTAINER, ItemContainerContents.EMPTY)
-    );
     Item ABYSSAL_CROWN = register(PooItemKeys.ABYSSAL_CROWN, AbyssalCrownItem::new, quickRarity(Rarity.EPIC)
         .humanoidArmor(PooArmorMaterials.ABYSSAL_CROWN, ArmorType.HELMET)
         // no equipment asset: with none, the head layer draws the 3D item model (models/item/abyssal_crown_3d.json) on the head
@@ -294,6 +291,9 @@ public interface PooItems {
         .attributes(PooArmorMaterials.ABYSSAL_CROWN.createAttributes(ArmorType.HELMET).withModifierAdded(
             Attributes.MAX_HEALTH, new AttributeModifier(PooSMPMod.id("abyssal_crown_health"), 10, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.HEAD))
         .fireResistant()
+    );
+    Item BOOMBOX = register(PooItemKeys.BOOMBOX, p -> new BoomboxItem(PooBlocks.BOOMBOX, p), quickRarity(Rarity.UNCOMMON).stacksTo(1).useBlockDescriptionPrefix()
+        .component(DataComponents.CONTAINER, ItemContainerContents.EMPTY)
     );
 
     private static Item warpStick(ResourceKey<Item> key, ResourceKey<Level> dimension) {

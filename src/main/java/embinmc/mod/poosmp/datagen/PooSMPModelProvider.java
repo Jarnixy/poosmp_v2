@@ -93,15 +93,15 @@ public class PooSMPModelProvider extends FabricModelProvider {
         gen.createTrivialCube(PooBlocks.ANNOYANCE_SUS);
         gen.createTrivialCube(PooBlocks.DDE_BLOCK);
         gen.createTrivialCube(PooBlocks.BANKERS_TABLE);
-        gen.blockStateOutput.accept(MultiVariantGenerator.dispatch(PooBlocks.BOOMBOX, BlockModelGenerators.plainVariant(PooSMPMod.id("block/boombox")))
-            .with(PropertyDispatch.modify(BlockStateProperties.HORIZONTAL_FACING) // model's speakers face south
-                .select(Direction.SOUTH, BlockModelGenerators.NOP).select(Direction.WEST, BlockModelGenerators.Y_ROT_90)
-                .select(Direction.NORTH, BlockModelGenerators.Y_ROT_180).select(Direction.EAST, BlockModelGenerators.Y_ROT_270)));
         gen.createTrivialCube(PooBlocks.RED_POO_BLOCK);
         gen.createTrivialCube(PooBlocks.DRAGON_ANNOYANCE);
         gen.createFullAndCarpetBlocks(PooBlocks.DIM_MOSS_BLOCK, PooBlocks.DIM_MOSS_CARPET);
         gen.createTrivialCube(PooBlocks.DEHEED_ANNOYANCE);
         gen.createTrivialCube(PooBlocks.DARK_MATTER_POO_BLOCK);
+        gen.blockStateOutput.accept(MultiVariantGenerator.dispatch(PooBlocks.BOOMBOX, BlockModelGenerators.plainVariant(PooSMPMod.id("block/boombox")))
+            .with(PropertyDispatch.modify(BlockStateProperties.HORIZONTAL_FACING) // model's speakers face south
+                .select(Direction.SOUTH, BlockModelGenerators.NOP).select(Direction.WEST, BlockModelGenerators.Y_ROT_90)
+                .select(Direction.NORTH, BlockModelGenerators.Y_ROT_180).select(Direction.EAST, BlockModelGenerators.Y_ROT_270)));
     }
 
     @Override // FOR NEW ITEMS
